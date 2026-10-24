@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=2.8.0">
+  <link rel="stylesheet" href="style.css?v=2.9.0">
 </head>
 <body>
 
@@ -560,12 +560,19 @@
                         <!-- Intelligent AI Software & Solutions Architect (Specialized Brain) -->
             <div class="ai-architect-card glass-element anim-node" id="aiArchitectCard">
               <div class="architect-header">
-                <div class="architect-badge">
-                  <i class="fas fa-brain"></i>
-                  <span data-i18n="archBadge">مهندس الحلول الرقمية الذكي (AI Architect)</span>
-                  <span class="live-pulse-dot"></span>
+                <div class="architect-header-top">
+                  <div class="architect-badge">
+                    <i class="fas fa-brain"></i>
+                    <span data-i18n="archBadge">وكيل الذكاء الاصطناعي ومهندس الحلول (AI Engineer Agent)</span>
+                    <span class="live-pulse-dot"></span>
+                  </div>
+                  <button type="button" class="ai-agent-chip-badge" id="aiAgentSettingsBtn" title="إعدادات وكيل الذكاء الاصطناعي والبحث الحي">
+                    <i class="fas fa-satellite-dish"></i>
+                    <span id="aiAgentStatusPill">Live Web Grounded 🌐</span>
+                    <i class="fas fa-gear gear-sub-icon"></i>
+                  </button>
                 </div>
-                <h3 data-i18n="archTitle">صف فكرة مشروعك أو مشكلتك التقنية بكلماتك البسيطة، وسيتولى العقل الاصطناعي تحليل السياق وهندسة المعمارية والجدول الزمني فوراً</h3>
+                <h3 data-i18n="archTitle">صف فكرة مشروعك أو مشكلتك التقنية، وسيقوم وكيل الذكاء الاصطناعي بالبحث الحي في حزم التقنية العالمية وهندسة المعمارية وقواعد البيانات والجدول الزمني كمهندس برمجيات خبير</h3>
               </div>
 
               <!-- Quick Inspiration Prompt Chips -->
@@ -621,6 +628,17 @@
                     <div class="meta-item">
                       <span class="meta-label" data-i18n="solTimelineLabel">المدة المتوقعة للإنجاز:</span>
                       <strong class="meta-val glow-gold-text" id="solTimeline">...</strong>
+                    </div>
+                  </div>
+
+                  <!-- Live Web Research & Tech Grounding Findings Box -->
+                  <div class="live-research-card" id="liveResearchBox" style="display: none;">
+                    <div class="research-tag">
+                      <i class="fas fa-globe"></i>
+                      <span data-i18n="archLiveResearchTag">أبحاث الويب وحزم التقنية الحية المسترجعة (Live Tech Research)</span>
+                    </div>
+                    <div class="research-items-row" id="liveResearchItems">
+                      <!-- Dynamically injected verified packages & protocols -->
                     </div>
                   </div>
 
@@ -726,6 +744,42 @@
 
   </main>
 
+  <!-- AI Agent Configuration Modal -->
+  <div class="ai-config-modal-overlay" id="aiConfigModalOverlay" style="display: none;">
+    <div class="ai-config-modal glass-element">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-robot text-cyan"></i>
+          <h4 data-i18n="modalAiTitle">إعدادات وكيل الذكاء الاصطناعي (Gemini AI Agent)</h4>
+        </div>
+        <button type="button" class="modal-close-btn" id="aiConfigModalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" data-i18n="modalAiDesc">
+          يعمل الوكيل تلقائياً بمحرك البحث الحي عن حزم البرمجيات والمعايير السحابية. يمكنك أيضاً ربط مفتاح <strong>Google Gemini API</strong> المباشر لتفعيل التفكير المعماري الفائق.
+        </p>
+        
+        <div class="config-input-group">
+          <label for="geminiApiKeyInput" data-i18n="modalKeyLabel">مفتاح Google Gemini API:</label>
+          <div class="key-input-wrapper">
+            <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." class="glass-input">
+            <button type="button" id="toggleKeyVisibility" class="btn-toggle-eye" title="إظهار/إخفاء"><i class="fas fa-eye"></i></button>
+          </div>
+          <small class="key-help-text" data-i18n="modalKeyHelp">يمكنك الحصول على مفتاح مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</small>
+        </div>
+
+        <div class="config-status-alert" id="configStatusAlert" style="display: none;"></div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn-test-save" id="btnSaveAiConfig">
+            <i class="fas fa-check"></i> <span data-i18n="modalBtnSave">حفظ واختبار الاتصال</span>
+          </button>
+          <button type="button" class="btn-cancel-modal" id="btnCancelAiConfig" data-i18n="modalBtnClose">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Back to Top Cyber Button with Progress Ring -->
   <button class="back-to-top-btn" id="backToTopBtn" aria-label="العودة للأعلى" title="العودة للأعلى" data-i18n-title="backToTop">
     <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48">
@@ -746,6 +800,6 @@
   <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
 
   <!-- Main App Choreography -->
-  <script src="app.js?v=2.8.0"></script>
+  <script src="app.js?v=2.9.0"></script>
 </body>
 </html>

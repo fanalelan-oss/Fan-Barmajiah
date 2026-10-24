@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "created_at": "2026-10-24T15:17:48.174Z",
-  "total_consultations": 4,
+  "total_consultations": 10,
   "records": [
     {
       "id": "cons_mvmjm87x8k3k",
@@ -60,7 +60,97 @@
         "WhatsApp Automation & Webhooks"
       ],
       "total_weeks": "3 - 4 أسابيع"
+    },
+    {
+      "id": "cons_mvml5hz1ox32",
+      "created_at": "2026-10-24T16:00:46.909Z",
+      "prompt": "أبغى متجر عطور وأزياء سريع جداً مربوط مع تابي وتمارا وبوابات الدفع وشحن آلي",
+      "lang": "ar",
+      "domain_id": "ecommerce",
+      "domain_name": "التجارة الإلكترونية والمتاجر الرقمية الذكية",
+      "suggested_stack": [
+        "Next.js 14 SSR & Flutter App",
+        "Apple Pay, Mada, Tabby, Tamara",
+        "Node.js + Redis + Couriers API",
+        "WhatsApp Automation & Webhooks"
+      ],
+      "total_weeks": "3 - 4 أسابيع"
+    },
+    {
+      "id": "cons_mvmllpe08p44",
+      "created_at": "2026-10-24T16:13:23.016Z",
+      "prompt": "عندي فكرة تطبيق لتوصيل المياه ومراقبة الخزانات بحساسات ذكية مع دفع أبل باي",
+      "lang": "ar",
+      "domain_name": "أنظمة إنترنت الأشياء (IoT) والمراقبة الحية والتحكم عن بعد",
+      "suggested_stack": [
+        "Flutter 3.24 & Dart (Clean Architecture)",
+        "EMQX MQTT Broker + Node.js Microservices",
+        "PostgreSQL 16 + TimescaleDB + Redis",
+        "AWS / GCP + Cloudflare DDoS + CI/CD Pipelines"
+      ],
+      "total_weeks": "4 - 6 أسابيع",
+      "engine": "Barmajiah Autonomous AI Agent (Web-Grounded 🌐)"
+    },
+    {
+      "id": "cons_mvmm5wlett9t",
+      "created_at": "2026-10-24T16:29:05.474Z",
+      "prompt": "أبغى تطبيق مزادات سيارات لايف بالذكاء الاصطناعي مع مزايدة لحظية وبث مباشر ودفع إلكتروني مع تمارا وتابي",
+      "lang": "ar",
+      "domain_name": "منظومات الذكاء الاصطناعي وأتمتة مسارات العمل المؤسسية",
+      "suggested_stack": [
+        "Flutter 3.24 & Dart (Clean Architecture)",
+        "Python FastAPI + LangChain + n8n + Redis Queue",
+        "PostgreSQL 16 (Multi-AZ) + Redis Cluster",
+        "AWS / GCP + Cloudflare DDoS + CI/CD Pipelines"
+      ],
+      "total_weeks": "4 - 6 أسابيع",
+      "engine": "Barmajiah Autonomous AI Agent (Web-Grounded 🌐)"
+    },
+    {
+      "id": "cons_mvmm5xika1j2",
+      "created_at": "2026-10-24T16:29:06.668Z",
+      "prompt": "كيف أصلح سيارتي المعطلة في الشارع",
+      "lang": "ar",
+      "domain_name": "هندسة المنصات والأنظمة الرقمية المخصصة",
+      "suggested_stack": [
+        "Next.js 15 (App Router) + Tailwind CSS",
+        "Node.js (NestJS) + TypeScript + Docker",
+        "PostgreSQL 16 (Multi-AZ) + Redis Cluster",
+        "AWS / GCP + Cloudflare DDoS + CI/CD Pipelines"
+      ],
+      "total_weeks": "4 - 6 أسابيع",
+      "engine": "Barmajiah Autonomous AI Agent (Web-Grounded 🌐)"
+    },
+    {
+      "id": "cons_mvmm5ybaf64e",
+      "created_at": "2026-10-24T16:29:07.702Z",
+      "prompt": "Smart drone delivery management system with live telemetry and GPS routing",
+      "lang": "en",
+      "domain_name": "IoT Telemetry, Real-time Sensor Monitoring & Control",
+      "suggested_stack": [
+        "Next.js 15 (App Router) + Tailwind CSS",
+        "EMQX MQTT Broker + Node.js Microservices",
+        "PostgreSQL 16 + TimescaleDB + Redis",
+        "AWS / GCP + Cloudflare DDoS + CI/CD Pipelines"
+      ],
+      "total_weeks": "4 - 6 Weeks",
+      "engine": "Barmajiah Autonomous AI Agent (Web-Grounded 🌐)"
+    },
+    {
+      "id": "cons_mvmm8vpiphz3",
+      "created_at": "2026-10-24T16:31:24.295Z",
+      "prompt": "أريد منصة SaaS للشركات اللوجستية لإدارة الأساطيل ومتابعة الشحنات بالخرائط مع بوابات دفع ومدفوعات مجدولة",
+      "lang": "ar",
+      "domain_name": "أنظمة إدارة المستودعات الذكية والخدمات اللوجستية (WMS)",
+      "suggested_stack": [
+        "Next.js 15 (App Router) + Tailwind CSS",
+        "Node.js (NestJS) + TypeScript + Docker",
+        "PostgreSQL 16 (Multi-AZ) + Redis Cluster",
+        "AWS / GCP + Cloudflare DDoS + CI/CD Pipelines"
+      ],
+      "total_weeks": "4 - 6 أسابيع",
+      "engine": "Barmajiah Autonomous AI Agent (Web-Grounded 🌐)"
     }
   ],
-  "last_updated": "2026-10-24T15:23:47.291Z"
+  "last_updated": "2026-10-24T16:31:24.295Z"
 }

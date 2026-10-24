@@ -1162,7 +1162,14 @@ document.addEventListener('DOMContentLoaded', () => {
       estMetricStack: "الحزمة البرمجية المقترحة:",
       estWaBtnText: "أرسل هذه المواصفات عبر واتساب",
       // AI Architect Component
-      archBadge: "مهندس الحلول الرقمية الذكي (AI Architect)",
+      archBadge: "وكيل الذكاء الاصطناعي ومهندس الحلول (AI Engineer Agent)",
+      archLiveResearchTag: "أبحاث الويب وحزم التقنية الحية المسترجعة (Live Tech Research)",
+      modalAiTitle: "إعدادات وكيل الذكاء الاصطناعي (Gemini AI Agent)",
+      modalAiDesc: "يعمل الوكيل تلقائياً بمحرك البحث الحي عن حزم البرمجيات والمعايير السحابية. يمكنك أيضاً ربط مفتاح <strong>Google Gemini API</strong> المباشر لتفعيل التفكير المعماري الفائق.",
+      modalKeyLabel: "مفتاح Google Gemini API:",
+      modalKeyHelp: 'يمكنك الحصول على مفتاح مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>.',
+      modalBtnSave: "حفظ واختبار الاتصال",
+      modalBtnClose: "إغلاق",
       archTitle: "صف فكرة مشروعك أو مشكلتك التقنية بكلماتك البسيطة، وسيتولى العقل الاصطناعي تحليل السياق وهندسة المعمارية والجدول الزمني فوراً",
       archChipsTitle: "نماذج سريعة للتجربة:",
       chipClinic: "تطبيق حجز عيادات طبية",
@@ -1309,7 +1316,14 @@ document.addEventListener('DOMContentLoaded', () => {
       estMetricStack: "Recommended Tech Stack:",
       estWaBtnText: "Send Specifications on WhatsApp",
       // AI Architect Component
-      archBadge: "AI Digital Solutions Architect",
+      archBadge: "AI Engineer Agent & Systems Architect",
+      archLiveResearchTag: "Live Web Tech Research & Verified Production Packages",
+      modalAiTitle: "AI Engineer Agent Settings (Gemini AI)",
+      modalAiDesc: "The agent automatically conducts live web searches for production packages. You can also connect your Google Gemini API key for deep architectural reasoning.",
+      modalKeyLabel: "Google Gemini API Key:",
+      modalKeyHelp: 'You can get a free key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>.',
+      modalBtnSave: "Save & Test Connection",
+      modalBtnClose: "Close",
       archTitle: "Describe your software concept or technical challenge, and our specialized AI engine will engineer the architecture & roadmap in seconds",
       archChipsTitle: "Quick inspiration prompts:",
       chipClinic: "Medical Clinic Booking App",
@@ -1605,6 +1619,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
+    // =========================================================================
   // 13. SPECIALIZED AI SOFTWARE & SOLUTIONS ARCHITECT CONTROLLER
   // =========================================================================
   const archPromptInput = document.getElementById('archPromptInput');
@@ -1623,6 +1638,102 @@ document.addEventListener('DOMContentLoaded', () => {
   const solRecommendation = document.getElementById('solRecommendation');
   const solWaBtn = document.getElementById('solWaBtn');
   const quickPromptChips = document.querySelectorAll('.quick-prompt-chip');
+
+  // Live Research & AI Agent Elements
+  const liveResearchBox = document.getElementById('liveResearchBox');
+  const liveResearchItems = document.getElementById('liveResearchItems');
+  const aiAgentSettingsBtn = document.getElementById('aiAgentSettingsBtn');
+  const aiAgentStatusPill = document.getElementById('aiAgentStatusPill');
+  const aiConfigModalOverlay = document.getElementById('aiConfigModalOverlay');
+  const aiConfigModalClose = document.getElementById('aiConfigModalClose');
+  const btnCancelAiConfig = document.getElementById('btnCancelAiConfig');
+  const btnSaveAiConfig = document.getElementById('btnSaveAiConfig');
+  const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
+  const toggleKeyVisibility = document.getElementById('toggleKeyVisibility');
+  const configStatusAlert = document.getElementById('configStatusAlert');
+
+  // Check AI Agent Configuration on Startup
+  async function checkAiAgentConfig() {
+    try {
+      const res = await fetch('/api/ai-config');
+      const cfg = await res.json();
+      if (cfg && cfg.success) {
+        if (cfg.hasGeminiKey) {
+          if (aiAgentStatusPill) aiAgentStatusPill.innerHTML = 'Gemini 2.0 Flash Active ⚡';
+          if (geminiApiKeyInput) geminiApiKeyInput.placeholder = cfg.maskedKey || 'AIzaSy... (Connected)';
+        } else {
+          if (aiAgentStatusPill) aiAgentStatusPill.innerHTML = 'Live Web Grounded 🌐';
+        }
+      }
+    } catch (e) {
+      console.warn('Could not check ai-config:', e);
+    }
+  }
+  checkAiAgentConfig();
+
+  // Modal Triggers
+  if (aiAgentSettingsBtn && aiConfigModalOverlay) {
+    aiAgentSettingsBtn.addEventListener('click', () => {
+      aiConfigModalOverlay.style.display = 'flex';
+      if (configStatusAlert) configStatusAlert.style.display = 'none';
+    });
+  }
+
+  function closeAiConfigModal() {
+    if (aiConfigModalOverlay) aiConfigModalOverlay.style.display = 'none';
+  }
+  if (aiConfigModalClose) aiConfigModalClose.addEventListener('click', closeAiConfigModal);
+  if (btnCancelAiConfig) btnCancelAiConfig.addEventListener('click', closeAiConfigModal);
+  if (aiConfigModalOverlay) {
+    aiConfigModalOverlay.addEventListener('click', (e) => {
+      if (e.target === aiConfigModalOverlay) closeAiConfigModal();
+    });
+  }
+
+  // Toggle API key visibility
+  if (toggleKeyVisibility && geminiApiKeyInput) {
+    toggleKeyVisibility.addEventListener('click', () => {
+      const isPass = geminiApiKeyInput.type === 'password';
+      geminiApiKeyInput.type = isPass ? 'text' : 'password';
+      toggleKeyVisibility.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+    });
+  }
+
+  // Save & Test Gemini Key
+  if (btnSaveAiConfig && geminiApiKeyInput) {
+    btnSaveAiConfig.addEventListener('click', async () => {
+      const rawKey = geminiApiKeyInput.value.trim();
+      btnSaveAiConfig.disabled = true;
+      btnSaveAiConfig.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> جاري الفحص...';
+      
+      try {
+        const res = await fetch('/api/ai-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gemini_api_key: rawKey })
+        });
+        const data = await res.json();
+        if (configStatusAlert) {
+          configStatusAlert.style.display = 'block';
+          configStatusAlert.className = 'config-status-alert ' + (data.isValid ? 'success' : 'error');
+          configStatusAlert.innerHTML = (data.isValid ? '<i class="fas fa-check-circle"></i> ' : '<i class="fas fa-triangle-exclamation"></i> ') + data.message;
+        }
+        if (data.isValid) {
+          checkAiAgentConfig();
+          setTimeout(closeAiConfigModal, 1800);
+        }
+      } catch (e) {
+        if (configStatusAlert) {
+          configStatusAlert.style.display = 'block';
+          configStatusAlert.className = 'config-status-alert error';
+          configStatusAlert.textContent = 'حدث خطأ في الاتصال بالخادم: ' + e.message;
+        }
+      } finally {
+        btnSaveAiConfig.disabled = false;
+        btnSaveAiConfig.innerHTML = '<i class="fas fa-check"></i> حفظ واختبار الاتصال';
+      }
+    });
+  }
 
   // Quick Chips Click Event
   quickPromptChips.forEach(chip => {
@@ -1655,8 +1766,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Set Loading State
     archGenerateBtn.disabled = true;
-    archGenerateBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> <span>' + (lang === 'en' ? 'Analyzing...' : 'جاري التحليل...') + '</span>';
-    if (archStatusText) archStatusText.textContent = dict.archStatusBusy;
+    archGenerateBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> <span>' + (lang === 'en' ? 'Searching & Engineering...' : 'جاري البحث الحي والهندسة...') + '</span>';
+    if (archStatusText) archStatusText.textContent = lang === 'en' ? 'Performing live tech research and analyzing architecture...' : 'جاري البحث في حزم التقنية العالمية وهندسة المعمارية...';
 
     try {
       const response = await fetch('/api/ai-architect', {
@@ -1669,11 +1780,11 @@ document.addEventListener('DOMContentLoaded', () => {
       renderArchitectResult(data, lang);
     } catch (err) {
       console.error('AI Architect request failed:', err);
-      // Fallback in case of server error: client-side semantic response
       if (archStatusText) archStatusText.textContent = dict.archStatusReady;
     } finally {
       archGenerateBtn.disabled = false;
       archGenerateBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> <span>' + dict.archBtnAnalyze + '</span>';
+      if (archStatusText) archStatusText.textContent = dict.archStatusReady;
     }
   }
 
@@ -1697,6 +1808,29 @@ document.addEventListener('DOMContentLoaded', () => {
     if (solDiagnosis) solDiagnosis.textContent = data.diagnosis;
     if (solRecommendation) solRecommendation.innerHTML = data.recommendation;
     if (solWaBtn) solWaBtn.href = `https://wa.me/?text=${data.whatsappBrief}`;
+
+    // Render Live Research Findings (NPM Verified packages & RFC standards)
+    if (liveResearchBox && liveResearchItems) {
+      const pkgs = data.liveResearch?.verifiedPackages || [];
+      const stds = data.liveResearch?.standardsInspected || [];
+      if (pkgs.length > 0 || stds.length > 0) {
+        liveResearchBox.style.display = 'block';
+        let pillsHtml = '';
+        pkgs.forEach(p => {
+          pillsHtml += `<a href="${p.link}" target="_blank" rel="noopener" class="research-pkg-pill" title="${p.description}">
+            <i class="fab fa-npm text-cyan"></i>
+            <span>${p.name}</span>
+            <span class="research-pkg-ver">v${p.version}</span>
+          </a>`;
+        });
+        stds.forEach(s => {
+          pillsHtml += `<span class="research-pkg-pill"><i class="fas fa-shield-halved text-cyan"></i> ${s}</span>`;
+        });
+        liveResearchItems.innerHTML = pillsHtml;
+      } else {
+        liveResearchBox.style.display = 'none';
+      }
+    }
 
     // Render Architecture Layers
     if (solLayersGrid && Array.isArray(data.architecture)) {
