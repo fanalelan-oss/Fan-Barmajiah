@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "created_at": "2026-10-24T15:17:48.174Z",
-  "total_consultations": 10,
+  "total_consultations": 13,
   "records": [
     {
       "id": "cons_mvmjm87x8k3k",
@@ -150,7 +150,52 @@
       ],
       "total_weeks": "4 - 6 أسابيع",
       "engine": "Barmajiah Autonomous AI Agent (Web-Grounded 🌐)"
+    },
+    {
+      "id": "cons_mvmpho5dl0ol",
+      "created_at": "2026-10-24T18:02:13.249Z",
+      "prompt": "احتاج تطبيق لبوفيه سندوتشات في صنعاء يدير العمليه ويحاسب ويعطي تقارير وكاشير وكل مايمكنه لتسهيل العمل كامل في البوفيه",
+      "lang": "ar",
+      "domain_name": "هندسة المنصات والأنظمة الرقمية المخصصة",
+      "suggested_stack": [
+        "Flutter 3.24 & Dart (Clean Architecture)",
+        "Node.js (NestJS) + TypeScript + Docker",
+        "PostgreSQL 16 (Multi-AZ) + Redis Cluster",
+        "AWS / GCP + Cloudflare DDoS + CI/CD Pipelines"
+      ],
+      "total_weeks": "4 - 6 أسابيع",
+      "engine": "Barmajiah Autonomous AI Agent (Web-Grounded 🌐)"
+    },
+    {
+      "id": "cons_mvmqd62o2t6r",
+      "created_at": "2026-10-24T18:26:42.816Z",
+      "prompt": "أبغى متجر عطور وأزياء سريع جداً مربوط مع تابي وتمارا وبوابات الدفع وشحن آلي",
+      "lang": "ar",
+      "domain_name": "التجارة الإلكترونية المتقدمة والأنظمة البيعية المتكاملة",
+      "suggested_stack": [
+        "Next.js 15 (App Router) + Tailwind CSS",
+        "Node.js (NestJS) + TypeScript + Docker",
+        "PostgreSQL 16 (Multi-AZ) + Redis Cluster",
+        "Moyasar (Apple Pay, Mada) + Tabby/Tamara + ZATCA Phase 2"
+      ],
+      "total_weeks": "3 - 5 أيام عمل فقط (أقل من أسبوع ⚡)",
+      "engine": "Barmajiah Autonomous AI Agent (Web-Grounded 🌐)"
+    },
+    {
+      "id": "cons_mvmqdt93ah4z",
+      "created_at": "2026-10-24T18:27:12.855Z",
+      "prompt": "عندي عيادة طبية وأبغى المرضى يحجزون مواعيد إلكترونياً وتوصلهم تذكيرات بالواتساب مع دفع أبل باي",
+      "lang": "ar",
+      "domain_name": "منصات الحجوزات وإدارة العمليات والخدمات المجدولة",
+      "suggested_stack": [
+        "Next.js 15 (App Router) + Tailwind CSS",
+        "Python FastAPI + LangChain + n8n + Redis Queue",
+        "PostgreSQL 16 (Multi-AZ) + Redis Cluster",
+        "Moyasar (Apple Pay, Mada) + Tabby/Tamara + ZATCA Phase 2"
+      ],
+      "total_weeks": "3 - 5 أيام عمل فقط (أقل من أسبوع ⚡)",
+      "engine": "Barmajiah Autonomous AI Agent (Web-Grounded 🌐)"
     }
   ],
-  "last_updated": "2026-10-24T16:31:24.295Z"
+  "last_updated": "2026-10-24T18:27:12.855Z"
 }

@@ -5284,3 +5284,36 @@ html[lang="en"] .btn-toggle-eye {
   right: auto;
   left: 12px;
 }
+
+
+/* =========================================================================
+   SCENE 6 & AI ARCHITECT STABILITY: COMPLETE FIX FOR 3D SKEW & MOUSE WARP
+   ========================================================================= */
+#scene6,
+#scene6 .docking-station-card,
+#scene6 .ai-architect-card,
+#scene6 .arch-layer-card,
+#contactDock,
+#aiArchitectCard,
+.ai-architect-card {
+  transform: none !important;
+  transform-style: flat !important;
+  perspective: none !important;
+  -webkit-perspective: none !important;
+  transform-origin: center center !important;
+  will-change: auto !important;
+}
+
+#scene6 .arch-layer-card {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+#scene6 .arch-layer-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(0, 240, 255, 0.4) !important;
+  box-shadow: 0 8px 25px rgba(0, 240, 255, 0.12) !important;
+}
+
+#scene6 .quick-prompt-chip:hover {
+  transform: translateY(-2px) !important;
+}

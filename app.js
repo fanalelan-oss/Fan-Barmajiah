@@ -318,9 +318,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  // 2.2 3D HOLOGRAPHIC PARALLAX CARD TILT INTERACTION
+    // 2.2 3D HOLOGRAPHIC PARALLAX CARD TILT INTERACTION
   const tiltCards = document.querySelectorAll('.glass-element, .spec-tile, .docking-station-card, .capsule');
   tiltCards.forEach(card => {
+    // Exclude Scene 6, Docking station, and AI Architect Card completely from 3D tilt/distortion
+    if (
+      card.closest('#scene6') || 
+      card.closest('#contactDock') || 
+      card.closest('#aiArchitectCard') || 
+      card.classList.contains('ai-architect-card') || 
+      card.classList.contains('docking-station-card')
+    ) {
+      // Keep completely stable and flat
+      if (typeof gsap !== 'undefined') {
+        gsap.set(card, { rotateX: 0, rotateY: 0, scale: 1, clearProps: 'transformPerspective,rotateX,rotateY' });
+      }
+      return;
+    }
+
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
