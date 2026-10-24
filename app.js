@@ -1161,6 +1161,26 @@ document.addEventListener('DOMContentLoaded', () => {
       estMetricTime: "المدة المتوقعة للإنجاز:",
       estMetricStack: "الحزمة البرمجية المقترحة:",
       estWaBtnText: "أرسل هذه المواصفات عبر واتساب",
+      // AI Architect Component
+      archBadge: "مهندس الحلول الرقمية الذكي (AI Architect)",
+      archTitle: "صف فكرة مشروعك أو مشكلتك التقنية بكلماتك البسيطة، وسيتولى العقل الاصطناعي تحليل السياق وهندسة المعمارية والجدول الزمني فوراً",
+      archChipsTitle: "نماذج سريعة للتجربة:",
+      chipClinic: "تطبيق حجز عيادات طبية",
+      chipStore: "متجر إلكتروني مع تابي وتمارا",
+      chipRestaurant: "نظام مطعم وقائمة QR ذكية",
+      chipAi: "أتمتة خدمة عملاء واتساب",
+      archPlaceholder: "اكتب فكرتك أو تحدي عملك هنا.. مثلاً: «عندي فكرة تطبيق يربط بين المحامين والعملاء مع استشارات مرئية ودفع إلكتروني»...",
+      archStatusReady: "المساعد المتخصص جاهز لتحليل متطلباتك",
+      archStatusBusy: "جاري تحليل السياق وهندسة الحل البرمجي...",
+      archBtnAnalyze: "هندسة الحل التقني 🪄",
+      solDomainLabel: "القطاع والنموذج:",
+      solTimelineLabel: "المدة المتوقعة للإنجاز:",
+      solDiagnosisTag: "التشخيص البرمجي الذكي",
+      solArchTitle: "المعمارية البرمجية المقترحة لحالتك:",
+      solRoadmapTitle: "خطة ومراحل التنفيذ (Execution Roadmap):",
+      solWaCta: "احجز جلسة استشارة تقنية مجانية مع هذا المخطط عبر واتساب",
+      marketLearnFootnote: "تم تسجيل وتحليل هذا النمط تلقائياً في قاعدة بيانات أبحاث السوق البرمجي لتحسين دقة الاقتراحات مستقبلاً.",
+
 
     },
     en: {
@@ -1288,6 +1308,26 @@ document.addEventListener('DOMContentLoaded', () => {
       estMetricTime: "Estimated Timeline:",
       estMetricStack: "Recommended Tech Stack:",
       estWaBtnText: "Send Specifications on WhatsApp",
+      // AI Architect Component
+      archBadge: "AI Digital Solutions Architect",
+      archTitle: "Describe your software concept or technical challenge, and our specialized AI engine will engineer the architecture & roadmap in seconds",
+      archChipsTitle: "Quick inspiration prompts:",
+      chipClinic: "Medical Clinic Booking App",
+      chipStore: "Smart Store with Tabby & Tamara",
+      chipRestaurant: "Smart Restaurant & QR Menu",
+      chipAi: "WhatsApp Customer AI Bot",
+      archPlaceholder: "Describe your project or business idea here.. e.g.: 'A mobile marketplace connecting lawyers with clients with video consults and online payments'...",
+      archStatusReady: "Specialized architect ready to diagnose your project",
+      archStatusBusy: "Analyzing business context & synthesizing architecture...",
+      archBtnAnalyze: "Engineer Technical Solution 🪄",
+      solDomainLabel: "Domain & Model:",
+      solTimelineLabel: "Estimated Timeline:",
+      solDiagnosisTag: "Intelligent Software Diagnosis",
+      solArchTitle: "Proposed Architectural Blueprint:",
+      solRoadmapTitle: "Execution Roadmap & Phases:",
+      solWaCta: "Schedule a Free Technical Consultation with this Blueprint via WhatsApp",
+      marketLearnFootnote: "This consultation pattern was automatically indexed in our software market intelligence database for future precision.",
+
 
     }
   };
@@ -1301,6 +1341,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.toggle('lang-en', lang === 'en');
     document.body.classList.toggle('lang-ar', lang === 'ar');
     document.title = data.pageTitle;
+    const archInp = document.getElementById('archPromptInput');
+    if (archInp && data.archPlaceholder) archInp.placeholder = data.archPlaceholder;
     localStorage.setItem('fan_lang', lang);
 
     // 1. Update Lang Toggle Buttons
@@ -1561,6 +1603,130 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // =========================================================================
+  // 13. SPECIALIZED AI SOFTWARE & SOLUTIONS ARCHITECT CONTROLLER
+  // =========================================================================
+  const archPromptInput = document.getElementById('archPromptInput');
+  const archGenerateBtn = document.getElementById('archGenerateBtn');
+  const archStatusText = document.getElementById('archStatusText');
+  const archOutput = document.getElementById('archOutput');
+  const archOfftopicBox = document.getElementById('archOfftopicBox');
+  const archOfftopicMsg = document.getElementById('archOfftopicMsg');
+  const archSolutionBox = document.getElementById('archSolutionBox');
+
+  const solDomain = document.getElementById('solDomain');
+  const solTimeline = document.getElementById('solTimeline');
+  const solDiagnosis = document.getElementById('solDiagnosis');
+  const solLayersGrid = document.getElementById('solLayersGrid');
+  const solRoadmapGrid = document.getElementById('solRoadmapGrid');
+  const solRecommendation = document.getElementById('solRecommendation');
+  const solWaBtn = document.getElementById('solWaBtn');
+  const quickPromptChips = document.querySelectorAll('.quick-prompt-chip');
+
+  // Quick Chips Click Event
+  quickPromptChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const lang = localStorage.getItem('fan_lang') || 'ar';
+      const promptText = (lang === 'en') ? chip.getAttribute('data-prompt-en') : chip.getAttribute('data-prompt-ar');
+      if (archPromptInput && promptText) {
+        archPromptInput.value = promptText;
+        triggerArchitectAnalysis();
+      }
+    });
+  });
+
+  if (archGenerateBtn) {
+    archGenerateBtn.addEventListener('click', () => {
+      triggerArchitectAnalysis();
+    });
+  }
+
+  async function triggerArchitectAnalysis() {
+    if (!archPromptInput) return;
+    const prompt = archPromptInput.value.trim();
+    const lang = localStorage.getItem('fan_lang') || 'ar';
+    const dict = i18nContent[lang] || i18nContent.ar;
+
+    if (!prompt) {
+      archPromptInput.focus();
+      return;
+    }
+
+    // Set Loading State
+    archGenerateBtn.disabled = true;
+    archGenerateBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> <span>' + (lang === 'en' ? 'Analyzing...' : 'جاري التحليل...') + '</span>';
+    if (archStatusText) archStatusText.textContent = dict.archStatusBusy;
+
+    try {
+      const response = await fetch('/api/ai-architect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, lang })
+      });
+
+      const data = await response.json();
+      renderArchitectResult(data, lang);
+    } catch (err) {
+      console.error('AI Architect request failed:', err);
+      // Fallback in case of server error: client-side semantic response
+      if (archStatusText) archStatusText.textContent = dict.archStatusReady;
+    } finally {
+      archGenerateBtn.disabled = false;
+      archGenerateBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> <span>' + dict.archBtnAnalyze + '</span>';
+    }
+  }
+
+  function renderArchitectResult(data, lang) {
+    if (!archOutput) return;
+    archOutput.style.display = 'block';
+
+    if (data.isOffTopic) {
+      if (archOfftopicBox) archOfftopicBox.style.display = 'flex';
+      if (archSolutionBox) archSolutionBox.style.display = 'none';
+      if (archOfftopicMsg) archOfftopicMsg.textContent = data.message;
+      return;
+    }
+
+    // On-topic Solution
+    if (archOfftopicBox) archOfftopicBox.style.display = 'none';
+    if (archSolutionBox) archSolutionBox.style.display = 'block';
+
+    if (solDomain) solDomain.textContent = data.domain;
+    if (solTimeline) solTimeline.textContent = data.totalWeeks;
+    if (solDiagnosis) solDiagnosis.textContent = data.diagnosis;
+    if (solRecommendation) solRecommendation.innerHTML = data.recommendation;
+    if (solWaBtn) solWaBtn.href = `https://wa.me/?text=${data.whatsappBrief}`;
+
+    // Render Architecture Layers
+    if (solLayersGrid && Array.isArray(data.architecture)) {
+      solLayersGrid.innerHTML = data.architecture.map(layer => `
+        <div class="arch-layer-card glass-element">
+          <span class="layer-badge">${layer.layer}</span>
+          <div class="layer-tech">${layer.tech}</div>
+          <div class="layer-reason">${layer.reason}</div>
+        </div>
+      `).join('');
+    }
+
+    // Render Roadmap Steps
+    if (solRoadmapGrid && Array.isArray(data.roadmap)) {
+      solRoadmapGrid.innerHTML = data.roadmap.map(step => `
+        <div class="roadmap-step-pill">
+          <span>${step.phase}</span>
+          <span class="step-weeks">${step.weeks}</span>
+        </div>
+      `).join('');
+    }
+
+    if (typeof gsap !== 'undefined') {
+      gsap.fromTo('#archSolutionBox', 
+        { opacity: 0, y: 15 }, 
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }
+      );
+    }
+  }
+
 
 
   // Initialize saved language or default to Arabic

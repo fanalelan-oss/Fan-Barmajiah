@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "created_at": "2026-10-24T15:17:48.174Z",
+  "total_consultations": 4,
+  "records": [
+    {
+      "id": "cons_mvmjm87x8k3k",
+      "created_at": "2026-10-24T15:17:48.189Z",
+      "prompt": "عندي عيادة أسنان وأبغى حجز مواعيد وتنبيهات واتساب",
+      "lang": "ar",
+      "domain_id": "healthcare",
+      "domain_name": "القطاع الطبي والعيادات الصحية",
+      "suggested_stack": [
+        "Flutter & Dart (iOS & Android)",
+        "Next.js & Tailwind CSS",
+        "Node.js + PostgreSQL",
+        "WhatsApp Business API + n8n"
+      ],
+      "total_weeks": "4 - 5 أسابيع"
+    },
+    {
+      "id": "cons_mvmjm8827t8t",
+      "created_at": "2026-10-24T15:17:48.194Z",
+      "prompt": "كيف أسوي شاي كرك",
+      "lang": "ar",
+      "domain_id": "custom_software",
+      "domain_name": "هندسة البرمجيات والأنظمة الرقمية المخصصة",
+      "suggested_stack": [
+        "Flutter / Next.js",
+        "Node.js Express + PostgreSQL",
+        "Apple Pay, SSL, Redis Cache"
+      ],
+      "total_weeks": "3 - 5 أسابيع"
+    },
+    {
+      "id": "cons_mvmjooyij6p8",
+      "created_at": "2026-10-24T15:19:43.194Z",
+      "prompt": "عندي مكتب عقارات وأبغى منصة شقق مع حجز مواعيد المعاينة بالواتساب",
+      "lang": "ar",
+      "domain_id": "real_estate",
+      "domain_name": "منصات العقارات والوساطة المعتمدة",
+      "suggested_stack": [
+        "Next.js 14 + Mapbox GL + Flutter",
+        "PostgreSQL + PostGIS + Node.js",
+        "WhatsApp Business Webhooks + CRM"
+      ],
+      "total_weeks": "4 - 5 أسابيع"
+    },
+    {
+      "id": "cons_mvmjtxau3x9e",
+      "created_at": "2026-10-24T15:23:47.286Z",
+      "prompt": "عندي متجر عطور وأبغى أربطه مع تابي وتمارا وتطبيق جوال",
+      "lang": "ar",
+      "domain_id": "ecommerce",
+      "domain_name": "التجارة الإلكترونية والمتاجر الرقمية الذكية",
+      "suggested_stack": [
+        "Next.js 14 SSR & Flutter App",
+        "Apple Pay, Mada, Tabby, Tamara",
+        "Node.js + Redis + Couriers API",
+        "WhatsApp Automation & Webhooks"
+      ],
+      "total_weeks": "3 - 4 أسابيع"
+    }
+  ],
+  "last_updated": "2026-10-24T15:23:47.291Z"
+}

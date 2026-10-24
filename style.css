@@ -4469,3 +4469,485 @@ body.lang-en .est-chip {
     justify-content: center;
   }
 }
+
+
+/* =========================================================================
+   INTELLIGENT AI SOFTWARE & SOLUTIONS ARCHITECT CARD
+   ========================================================================= */
+.ai-architect-card {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto 36px;
+  padding: 34px 36px;
+  border-radius: 30px;
+  background: rgba(8, 14, 26, 0.88);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(0, 240, 255, 0.12);
+  text-align: right;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.architect-header {
+  margin-bottom: 20px;
+}
+
+.architect-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--cyan);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.live-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  animation: pulseBeacon 1.4s infinite;
+}
+
+.architect-header h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+/* Quick Prompt Chips */
+.prompt-chips-wrapper {
+  margin-bottom: 18px;
+}
+
+.chips-title {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.chips-scroll {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quick-prompt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.quick-prompt-chip i {
+  color: var(--cyan);
+}
+
+.quick-prompt-chip:hover {
+  background: rgba(0, 240, 255, 0.15);
+  border-color: rgba(0, 240, 255, 0.4);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+/* Input Area */
+.architect-input-box {
+  margin-bottom: 24px;
+}
+
+.arch-textarea {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(4, 8, 16, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.arch-textarea:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+}
+
+.arch-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.88rem;
+}
+
+.arch-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.architect-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.architect-status i {
+  color: var(--cyan);
+}
+
+.arch-generate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #00f0ff 0%, #7928ca 100%);
+  border: none;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 8px 25px rgba(0, 240, 255, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.arch-generate-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(0, 240, 255, 0.5);
+}
+
+.arch-generate-btn:active {
+  transform: scale(0.98);
+}
+
+/* Blueprint Output */
+.architect-blueprint-output {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  animation: fadeInBlueprint 0.45s ease forwards;
+}
+
+@keyframes fadeInBlueprint {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.arch-offtopic-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.arch-offtopic-alert i {
+  font-size: 1.4rem;
+  color: #ef4444;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Solution Content */
+.solution-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.solution-meta-bar .meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.solution-meta-bar .meta-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.solution-meta-bar .meta-val {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.solution-diagnosis-card {
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  margin-bottom: 22px;
+}
+
+.solution-diagnosis-card .card-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.solution-diagnosis-card p {
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  line-height: 1.7;
+}
+
+.solution-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--cyan);
+  margin: 20px 0 12px;
+}
+
+/* Architecture Layers Grid */
+.architecture-layers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.arch-layer-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.arch-layer-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 240, 255, 0.4);
+}
+
+.layer-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cyan);
+  margin-bottom: 4px;
+}
+
+.layer-tech {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+}
+
+.layer-reason {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Roadmap Timeline Grid */
+.roadmap-timeline-grid {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.roadmap-step-pill {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.84rem;
+  color: #ffffff;
+}
+
+.roadmap-step-pill .step-weeks {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--gold);
+  font-family: var(--font-mono);
+}
+
+/* Strategic Recommendation */
+.strategic-rec-box {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+/* Actions */
+.solution-footer-actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.btn-whatsapp-blueprint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 32px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.4);
+  transition: all 0.25s ease;
+}
+
+.btn-whatsapp-blueprint:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 35px rgba(37, 211, 102, 0.55);
+  color: #ffffff;
+}
+
+.market-learning-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Light Mode Styles for AI Architect */
+body.light-mode .ai-architect-card {
+  background: #ffffff;
+  border-color: rgba(2, 132, 199, 0.3);
+  box-shadow: 0 25px 50px rgba(15, 23, 42, 0.1);
+}
+
+body.light-mode .architect-header h3 {
+  color: #0f172a;
+}
+
+body.light-mode .quick-prompt-chip {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+body.light-mode .quick-prompt-chip:hover {
+  background: #e0f2fe;
+  border-color: #0284c7;
+}
+
+body.light-mode .arch-textarea {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.15);
+  color: #0f172a;
+}
+
+body.light-mode .arch-textarea::placeholder {
+  color: #94a3b8;
+}
+
+body.light-mode .solution-meta-bar {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+body.light-mode .solution-diagnosis-card {
+  background: #f0f9ff;
+  border-color: rgba(2, 132, 199, 0.2);
+}
+
+body.light-mode .solution-diagnosis-card p {
+  color: #1e293b;
+}
+
+body.light-mode .arch-layer-card {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+body.light-mode .layer-tech {
+  color: #0f172a;
+}
+
+body.light-mode .roadmap-step-pill {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}
+
+/* English / LTR Layout */
+html[lang="en"] .ai-architect-card,
+body.lang-en .ai-architect-card {
+  text-align: left !important;
+}
+
+@media (max-width: 850px) {
+  .ai-architect-card {
+    padding: 24px 18px;
+  }
+  .solution-meta-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .btn-whatsapp-blueprint {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+    font-size: 0.88rem;
+  }
+}
