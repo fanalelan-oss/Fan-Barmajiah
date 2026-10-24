@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=2.6.0">
+  <link rel="stylesheet" href="style.css?v=2.7.0">
 </head>
 <body>
 
@@ -257,13 +257,80 @@
             </div>
           </div>
 
-          <!-- The Assembling Smartphone -->
+          <!-- The Assembling Smartphone with Interactive Live Simulator -->
           <div class="device-construction-wrapper anim-right" id="flutterDeviceConstruct">
-            <div class="layer-screen glass-element">
-              <img src="assets/flutter_phone.jpg" alt="Flutter App Screen" class="screen-render">
+            <div class="layer-screen glass-element interactive-phone-simulator" id="phoneSimulator">
+              <!-- Live Top Status Bar -->
+              <div class="phone-status-bar">
+                <span class="phone-time">9:41</span>
+                <div class="phone-island"></div>
+                <div class="phone-status-icons"><i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i></div>
+              </div>
+
+              <!-- Interactive Simulated Screen Views -->
+              <div class="phone-screen-content">
+                <!-- View 1: Live Store Screen -->
+                <div class="phone-view active" id="phoneViewStore">
+                  <div class="phone-mock-header">
+                    <span class="phone-brand-tag" data-i18n="pViewTag">متجر فلوتر الفوري</span>
+                    <div class="phone-cart-pill"><i class="fas fa-cart-shopping"></i> <span id="phoneCartCount">0</span></div>
+                  </div>
+                  <div class="phone-mock-item">
+                    <div class="mock-item-thumb"><i class="fas fa-laptop-code"></i></div>
+                    <div class="mock-item-info">
+                      <strong data-i18n="pItemTitle">منظومة كلاود SaaS</strong>
+                      <span class="mock-price">2,400 SAR</span>
+                    </div>
+                  </div>
+                  <button class="phone-buy-action-btn" id="phoneBuyBtn">
+                    <i class="fas fa-bolt"></i>
+                    <span data-i18n="pBuyBtn">شراء فوري وتجربة الإشعار</span>
+                  </button>
+                  <div class="phone-feedback-toast" id="phoneToast"><i class="fas fa-circle-check"></i> <span data-i18n="pToast">تمت إضافة الطلب واستدعاء API!</span></div>
+                </div>
+
+                <!-- View 2: High Performance Metrics -->
+                <div class="phone-view" id="phoneViewMetrics">
+                  <div class="phone-metrics-card">
+                    <div class="p-metric-val glow-cyan-text">120 FPS</div>
+                    <div class="p-metric-lbl" data-i18n="pMetricFps">معدل تحديث الإطارات الفعلي</div>
+                  </div>
+                  <div class="phone-mini-bars">
+                    <div class="p-bar"><span style="height: 85%;"></span></div>
+                    <div class="p-bar"><span style="height: 98%;"></span></div>
+                    <div class="p-bar"><span style="height: 92%;"></span></div>
+                    <div class="p-bar"><span style="height: 100%;"></span></div>
+                    <div class="p-bar"><span style="height: 95%;"></span></div>
+                  </div>
+                  <div class="p-latency-tag"><i class="fas fa-bolt"></i> <span data-i18n="pLatency">زمن استجابة اللمس: 1.2ms</span></div>
+                </div>
+
+                <!-- View 3: Biometric Security -->
+                <div class="phone-view" id="phoneViewSecurity">
+                  <div class="phone-shield-icon"><i class="fas fa-fingerprint"></i></div>
+                  <div class="phone-sec-title" data-i18n="pSecTitle">توثيق بيومتري مشفر</div>
+                  <div class="phone-sec-badge"><i class="fas fa-shield-halved"></i> SHA-256 / AES Protected</div>
+                  <div class="phone-sec-status" data-i18n="pSecStatus">جلسة مؤمنة بالكامل 100%</div>
+                </div>
+              </div>
+
+              <!-- Interactive Bottom App Tabs -->
+              <div class="phone-nav-bar">
+                <button class="p-tab active" data-view="phoneViewStore"><i class="fas fa-shop"></i><span data-i18n="pTab1">المتجر</span></button>
+                <button class="p-tab" data-view="phoneViewMetrics"><i class="fas fa-gauge-high"></i><span data-i18n="pTab2">السرعة</span></button>
+                <button class="p-tab" data-view="phoneViewSecurity"><i class="fas fa-lock"></i><span data-i18n="pTab3">الأمان</span></button>
+              </div>
+
               <div class="screen-scanner"></div>
             </div>
-            <div class="chip-node chip-1 glass-element"><i class="fas fa-mobile-screen"></i> 60 FPS Engine</div>
+
+            <!-- Hint Pill -->
+            <div class="interactive-hint-pill">
+              <i class="fas fa-hand-pointer"></i>
+              <span data-i18n="phoneHint">جرّب الضغط على تبويبات شاشة الجوال أعلاه</span>
+            </div>
+
+            <div class="chip-node chip-1 glass-element"><i class="fas fa-mobile-screen"></i> 60/120 FPS Engine</div>
             <div class="chip-node chip-2 glass-element"><i class="fab fa-apple"></i> iOS & <i class="fab fa-android"></i> Android</div>
           </div>
 
@@ -357,7 +424,18 @@
                 <div class="tech-icon-large"><i class="fab fa-react"></i></div>
                 <h3 data-i18n="s4Card1Title">تطبيقات ويب فائقة السرعة</h3>
                 <p data-i18n="s4Card1Desc">لوحات تحكم تفاعلية، منصات SaaS، وتطبيقات إدارة الأعمال متكاملة الصلاحيات.</p>
-                <div class="code-snippet-line"><code>&gt; npm run deploy --fast-edge</code></div>
+                <!-- Interactive Dev Terminal -->
+                <div class="interactive-terminal" id="interactiveTerminal">
+                  <div class="terminal-chips">
+                    <button class="term-btn active" data-cmd="deploy"><span>deploy</span></button>
+                    <button class="term-btn" data-cmd="api"><span>api-ping</span></button>
+                    <button class="term-btn" data-cmd="audit"><span>audit</span></button>
+                  </div>
+                  <div class="terminal-screen" id="termScreen">
+                    <div class="term-line"><span class="term-prompt">$</span> <span class="term-cmd" id="termCmd">npm run deploy --fast-edge</span></div>
+                    <div class="term-res" id="termRes"><span class="text-green">✔</span> <span data-i18n="termDeployRes">تم البناء في 142ms | نشر سحابي فوري في 8 مناطق حول العالم</span></div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -439,6 +517,18 @@
                 </div>
               </div>
             </div>
+
+            <!-- Interactive Simulation Action Bar -->
+            <div class="pipeline-action-bar">
+              <button class="simulate-flow-btn liquid-glass-btn" id="simulateFlowBtn">
+                <i class="fas fa-play"></i>
+                <span data-i18n="simBtnText">محاكاة تدفق أمر حقيقي في الوقت الفعلي</span>
+              </button>
+              <div class="simulation-status-pill" id="simStatusPill">
+                <span class="sim-dot"></span>
+                <span id="simStatusText" data-i18n="simStatusReady">النظام في وضع الاستعداد الدائم 24/7</span>
+              </div>
+            </div>
           </div>
 
           <!-- AI Neural Core Visual -->
@@ -465,6 +555,95 @@
               <p class="scene-paragraph"><span data-i18n="s6Desc">
                 دعنا نبدأ في صياغة مشروعك القادم بنفس الدقة والسحر الذي رأيته في هذه الصفحة.
               </span></p>
+            </div>
+
+            <!-- Interactive Project Scope & Cost Estimator Card -->
+            <div class="project-estimator-card glass-element anim-node" id="projectEstimator">
+              <div class="estimator-header">
+                <div class="estimator-tag"><i class="fas fa-calculator"></i> <span data-i18n="estTag">حاسبة تقدير المشروع الفورية</span></div>
+                <h3 data-i18n="estTitle">حدد متطلبات مشروعك واكتشف جدول التنفيذ والتقنيات المقترحة فوراً</h3>
+              </div>
+
+              <div class="estimator-body">
+                <!-- Step 1: Type Selection -->
+                <div class="estimator-group">
+                  <label class="est-label"><i class="fas fa-layer-group"></i> <span data-i18n="estTypeLabel">1. اختر نوع المشروع:</span></label>
+                  <div class="est-chips-grid" id="estTypeGroup">
+                    <button type="button" class="est-chip active" data-type="mobile" data-timeline-ar="3 - 5 أسابيع" data-timeline-en="3 - 5 Weeks" data-stack="Flutter, Dart, Firebase, REST APIs">
+                      <i class="fab fa-flutter"></i>
+                      <div class="chip-content">
+                        <strong data-i18n="estType1Title">تطبيق جوال فلوتر</strong>
+                        <span data-i18n="estType1Sub">iOS و Android بنسخة واحدة</span>
+                      </div>
+                    </button>
+                    <button type="button" class="est-chip" data-type="ecom" data-timeline-ar="2 - 4 أسابيع" data-timeline-en="2 - 4 Weeks" data-stack="Next.js, Node.js, Apple Pay, PostgreSQL">
+                      <i class="fas fa-store"></i>
+                      <div class="chip-content">
+                        <strong data-i18n="estType2Title">متجر إلكتروني ذكي</strong>
+                        <span data-i18n="estType2Sub">دفع فوري وشحن آلي</span>
+                      </div>
+                    </button>
+                    <button type="button" class="est-chip" data-type="web" data-timeline-ar="2 - 3 أسابيع" data-timeline-en="2 - 3 Weeks" data-stack="React, Next.js, Tailwind, Cloud Edge">
+                      <i class="fas fa-laptop-code"></i>
+                      <div class="chip-content">
+                        <strong data-i18n="estType3Title">منصة ويب أو SaaS</strong>
+                        <span data-i18n="estType3Sub">لوحات تحكم وأنظمة سحابية</span>
+                      </div>
+                    </button>
+                    <button type="button" class="est-chip" data-type="ai" data-timeline-ar="1 - 2 أسابيع" data-timeline-en="1 - 2 Weeks" data-stack="Python, n8n, OpenAI, WhatsApp Webhooks">
+                      <i class="fas fa-robot"></i>
+                      <div class="chip-content">
+                        <strong data-i18n="estType4Title">أتمتة وذكاء اصطناعي</strong>
+                        <span data-i18n="estType4Sub">ربط خدمات وروبوتات واتساب</span>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Step 2: Key Features -->
+                <div class="estimator-group">
+                  <label class="est-label"><i class="fas fa-sliders"></i> <span data-i18n="estFeatLabel">2. الميزات والإضافات المطلوبة:</span></label>
+                  <div class="est-features-grid" id="estFeatGroup">
+                    <label class="feat-box-label active">
+                      <input type="checkbox" checked value="بوابات دفع ومدى وApple Pay" data-en="Payment Gateways & Apple Pay">
+                      <span class="custom-check"><i class="fas fa-check"></i></span>
+                      <span class="feat-text" data-i18n="estFeat1">بوابات دفع (Apple Pay، مدى، فيزا)</span>
+                    </label>
+                    <label class="feat-box-label active">
+                      <input type="checkbox" checked value="لوحة تحكم إدارية تفاعلية شاملة" data-en="Comprehensive Admin Dashboard">
+                      <span class="custom-check"><i class="fas fa-check"></i></span>
+                      <span class="feat-text" data-i18n="estFeat2">لوحة تحكم إدارية متقدمة</span>
+                    </label>
+                    <label class="feat-box-label">
+                      <input type="checkbox" value="أتمتة الرسائل وربط واتساب الفوري" data-en="WhatsApp Bot & Messaging Automation">
+                      <span class="custom-check"><i class="fas fa-check"></i></span>
+                      <span class="feat-text" data-i18n="estFeat3">أتمتة وروبوت واتساب ذكي</span>
+                    </label>
+                    <label class="feat-box-label">
+                      <input type="checkbox" value="نظام اشتراكات شهرية وفواتير دورية" data-en="Recurring Subscriptions & Invoicing">
+                      <span class="custom-check"><i class="fas fa-check"></i></span>
+                      <span class="feat-text" data-i18n="estFeat4">نظام اشتراكات وفواتير دورية</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Realtime Output Bar -->
+              <div class="estimator-summary-bar">
+                <div class="summary-metric">
+                  <span class="metric-title" data-i18n="estMetricTime">المدة المتوقعة للإنجاز:</span>
+                  <strong class="metric-val glow-cyan-text" id="estTimelineOutput">3 - 5 أسابيع</strong>
+                </div>
+                <div class="summary-metric">
+                  <span class="metric-title" data-i18n="estMetricStack">الحزمة البرمجية المقترحة:</span>
+                  <strong class="metric-val code-font" id="estStackOutput">Flutter, Dart, Firebase, REST APIs</strong>
+                </div>
+                <a href="https://wa.me/?text=" target="_blank" class="estimator-wa-btn" id="estWaBtn">
+                  <i class="fab fa-whatsapp"></i>
+                  <span data-i18n="estWaBtnText">أرسل هذه المواصفات عبر واتساب</span>
+                  <i class="fas fa-arrow-left arrow-peek"></i>
+                </a>
+              </div>
             </div>
 
             <!-- Contact Channels Grid -->
@@ -543,6 +722,6 @@
   <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
 
   <!-- Main App Choreography -->
-  <script src="app.js?v=2.6.0"></script>
+  <script src="app.js?v=2.7.0"></script>
 </body>
 </html>
