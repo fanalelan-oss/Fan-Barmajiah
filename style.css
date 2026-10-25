@@ -259,26 +259,31 @@ html[lang="en"] select {
   position: fixed;
   top: 18px;
   left: 0;
+  right: 0;
   width: 100%;
   z-index: 1000;
   padding: 0 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
 }
 
 .top-nav-row {
+  width: 100%;
   max-width: 1320px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: center;
 }
 
 /* Unified Outer Navbar Folder Capsule (Frosted Glass iOS Material) */
 .nav-folder-capsule {
   position: relative;
-  flex: 1;
-  max-width: 1100px;
-  margin: 0;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
   padding: 8px 24px;
   display: flex;
   align-items: center;
@@ -427,6 +432,8 @@ body.light-mode .lang-toggle-btn:hover {
   z-index: 2;
   display: flex;
   align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .nav-brand-link {
@@ -479,8 +486,22 @@ body.light-mode .lang-toggle-btn:hover {
   z-index: 2;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  margin: 0 14px;
+  margin: 0 auto;
+  flex: 0 0 auto;
+}
+
+/* End Controls & Actions Group (Balanced with Logo for perfect center) */
+.nav-end-group {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .nav-page-link {
@@ -2559,8 +2580,16 @@ body.light-mode .lang-toggle-btn:hover {
   }
 
   .nav-identity {
-    flex-shrink: 0;
-    min-width: 0;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .nav-end-group {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex: 0 0 auto !important;
+    gap: 6px !important;
   }
 
   .nav-identity .nav-brand-link {
