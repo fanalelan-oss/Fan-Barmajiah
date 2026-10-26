@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentSpotX = mouseX;
   let currentSpotY = mouseY;
 
+  // High Performance Mouse Tracking with Passive Event
   window.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
@@ -40,17 +41,24 @@ document.addEventListener('DOMContentLoaded', () => {
       cursorLaser.style.left = `${mouseX}px`;
       cursorLaser.style.top = `${mouseY}px`;
     }
+  }, { passive: true });
 
-    glassCards.forEach(card => {
+  // Targeted Card Spotlight (Only calculates for hovered card, zero global reflows)
+  glassCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
-      const x = mouseX - rect.left;
-      const y = mouseY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-    });
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    }, { passive: true });
   });
 
+  let isSpotlightRunning = false;
   function animateSpotlight() {
+    if (document.hidden) {
+      isSpotlightRunning = false;
+      return;
+    }
+    isSpotlightRunning = true;
     currentSpotX += (mouseX - currentSpotX) * 0.12;
     currentSpotY += (mouseY - currentSpotY) * 0.12;
 
@@ -312,9 +320,19 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.restore();
       }
 
-      requestAnimationFrame(renderCanvas);
+      if (!document.hidden) {
+        requestAnimationFrame(renderCanvas);
+      }
     }
     renderCanvas();
+
+    // Global Visibility Handler (Puts rendering to sleep when tab is hidden, wakes immediately)
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        requestAnimationFrame(renderCanvas);
+        if (!isSpotlightRunning) animateSpotlight();
+      }
+    });
   }
 
 

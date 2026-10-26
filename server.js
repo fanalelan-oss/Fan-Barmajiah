@@ -1,4 +1,5 @@
 ﻿const express = require('express');
+const compression = require('compression');
 const path = require('path');
 const fs = require('fs');
 const aiEngine = require('./lib/ai_architect_engine');
@@ -6,6 +7,24 @@ const aiEngine = require('./lib/ai_architect_engine');
 const app = express();
 const PORT = process.env.PORT || 8080;
 const PUBLIC_DIR = __dirname;
+
+// 1. High Performance Compression (Gzip / Deflate)
+app.use(compression({
+  filter: (req, res) => {
+    if (req.headers['x-no-compression']) return false;
+    return compression.filter(req, res);
+  },
+  level: 6,
+  threshold: 1024
+}));
+
+// 2. High Performance Security & Network Headers
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('X-XSS-Protection', '1; mode=block');
+  next();
+});
 
 // Middleware for parsing JSON bodies
 app.use(express.json());
@@ -98,14 +117,23 @@ app.post('/api/ai-config', async (req, res) => {
   }
 });
 
-// Serve static files with proper MIME types & extensions
+// High-Speed Static File Serving with Multi-Tier Caching Strategy
 app.use(express.static(PUBLIC_DIR, {
   extensions: ['html', 'htm'],
+  etag: true,
+  lastModified: true,
   maxAge: 0,
   setHeaders: (res, filePath) => {
-    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
-    if (filePath.endsWith('.glb')) {
+    // 3D Models & Media
+    if (filePath.endsWith('.glb') || filePath.endsWith('.gltf')) {
       res.setHeader('Content-Type', 'model/gltf-binary');
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (filePath.match(/\.(png|jpg|jpeg|webp|svg|ico|woff2|woff|ttf)$/i)) {
+      res.setHeader('Cache-Control', 'public, max-age=2592000, immutable'); // 30 days
+    } else if (filePath.endsWith('.css') || filePath.endsWith('.js')) {
+      res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800'); // 1 day + 7 days stale
+    } else if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate'); // fresh on reload
     }
   }
 }));
@@ -116,13 +144,15 @@ app.get('*', (req, res) => {
   const candidateHtml = path.join(PUBLIC_DIR, `${cleanPath}.html`);
 
   if (fs.existsSync(candidateHtml) && fs.statSync(candidateHtml).isFile()) {
+    res.setHeader('Cache-Control', 'no-cache, must-revalidate');
     return res.sendFile(candidateHtml);
   }
 
   // Default fallback to index.html
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`🚀 Fan-Barmajiah server running on http://0.0.0.0:${PORT}`);
+  console.log(`🚀 Fan-Barmajiah server running at turbo speed on http://0.0.0.0:${PORT}`);
 });

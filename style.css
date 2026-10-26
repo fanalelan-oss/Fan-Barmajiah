@@ -58,6 +58,9 @@ body {
   text-align: right;
   overflow-x: hidden !important;
   position: relative;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Global Form Controls & Buttons Typography Reset */
@@ -84,6 +87,8 @@ html[lang="en"] select {
   height: 100% !important;
   z-index: 1;
   pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 /* Ambient Background Light Orbs */

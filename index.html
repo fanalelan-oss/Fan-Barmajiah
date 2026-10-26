@@ -6,15 +6,21 @@
   <title data-i18n="pageTitle">فن | محرك التجارب الرقمية والأتمتة</title>
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Outfit:wght@400;600;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
 
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=2.12.0">
+  <link rel="stylesheet" href="style.css?v=2.13.0">
 </head>
 <body>
 
@@ -70,7 +76,7 @@
         <!-- Identity Section (Clean Logo & Bold Modern Title) -->
         <div class="nav-identity">
           <a href="index.html" class="nav-brand-link">
-            <img src="assets/logo.png" alt="فن البرمجية" class="nav-logo">
+            <img src="assets/logo.png" alt="فن البرمجية" decoding="async" class="nav-logo">
             <span class="site-title" data-i18n="siteTitle">فن <span class="title-highlight">البرمجية</span></span>
           </a>
         </div>
@@ -202,7 +208,7 @@
           <div class="video-showcase-wrapper anim-left value-video-side">
             <div class="video-glass-card glass-element interactive-3d-card">
               <div class="video-thumbnail-container">
-                <img src="assets/ecommerce_3d.jpg" alt="العرض التعريفي" class="video-poster-img">
+                <img src="assets/ecommerce_3d.jpg" alt="العرض التعريفي" loading="lazy" decoding="async" class="video-poster-img">
                 <div class="video-scanner-line"></div>
                 <div class="video-play-btn-glow">
                   <i class="fas fa-play"></i>
@@ -349,7 +355,7 @@
           <!-- Assembling E-Commerce Elements -->
           <div class="ecom-construction-wrapper anim-left" id="ecomConstruct">
             <div class="ecom-cart-visual glass-element">
-              <img src="assets/ecommerce_3d.jpg" alt="E-Commerce 3D" class="ecom-render">
+              <img src="assets/ecommerce_3d.jpg" alt="E-Commerce 3D" loading="lazy" decoding="async" class="ecom-render">
             </div>
 
             <div class="payment-card-floater card-mada glass-element">
@@ -536,7 +542,7 @@
           <!-- AI Neural Core Visual -->
           <div class="ai-core-wrapper anim-right" id="aiCoreWrapper">
             <div class="ai-core-visual glass-element">
-              <img src="assets/automation_3d.jpg" alt="AI Neural Core" class="ai-render">
+              <img src="assets/automation_3d.jpg" alt="AI Neural Core" loading="lazy" decoding="async" class="ai-render">
             </div>
           </div>
 
@@ -802,6 +808,6 @@
   <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
 
   <!-- Main App Choreography -->
-  <script src="app.js?v=2.12.0"></script>
+  <script src="app.js?v=2.13.0"></script>
 </body>
 </html>

@@ -8,6 +8,7 @@
     "build": "node -e \"console.log('Build completed successfully for Fan-Barmajiah.')\""
   },
   "dependencies": {
+    "compression": "^1.8.2",
     "express": "^4.21.2"
   },
   "engines": {
