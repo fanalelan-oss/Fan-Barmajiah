@@ -1060,7 +1060,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const i18nContent = {
     ar: {
-      pageTitle: "فن | محرك التجارب الرقمية والأتمتة",
+      pageTitle: "فن البرمجية | شريكك التقني لتطوير التطبيقات والأنظمة السحابية والأتمتة",
       btnLabel: "EN",
       btnTitle: "Switch to English / تبديل إلى الإنجليزية",
       bubbleTag: '<i class="fas fa-microchip"></i> منصة فن الذكية',
@@ -1214,7 +1214,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     },
     en: {
-      pageTitle: "Fan | Digital Experiences & AI Automation Engine",
+      pageTitle: "فن البرمجية | شريكك التقني لتطوير التطبيقات والأنظمة السحابية والأتمتة",
       btnLabel: "عربي",
       btnTitle: "تبديل إلى العربية / Switch to Arabic",
       bubbleTag: '<i class="fas fa-microchip"></i> Fan Intelligent Platform',

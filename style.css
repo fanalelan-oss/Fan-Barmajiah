@@ -101,14 +101,14 @@ html[lang="en"] select {
 body::before {
   content: '';
   position: fixed;
-  top: -100px;
-  right: 8%;
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle, rgba(255, 119, 0, 0.16) 0%, rgba(255, 85, 0, 0.04) 55%, transparent 75%);
-  filter: blur(90px);
+  top: -80px;
+  right: 5%;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(255, 110, 0, 0.32) 0%, rgba(255, 80, 0, 0.12) 48%, transparent 72%);
+  filter: blur(85px);
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
 }
 
 .orb-orange {
@@ -561,17 +561,19 @@ body.light-mode .lang-toggle-btn:hover {
 }
 
 /* Gold Typography & Badge */
-.gold-badge {
-  color: #ffd700;
-  background: rgba(255, 215, 0, 0.1);
-  border: 1px solid rgba(255, 215, 0, 0.35);
+.gold-badge, .orange-badge {
+  color: #ff9d00 !important;
+  background: rgba(255, 106, 0, 0.16) !important;
+  border: 1px solid rgba(255, 140, 0, 0.55) !important;
+  box-shadow: 0 0 20px rgba(255, 106, 0, 0.25) !important;
 }
 
-.glow-gold-text {
-  background: linear-gradient(135deg, #ffd700 0%, #ffae00 60%, #fff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.glow-gold-text, .glow-orange-text {
+  background: linear-gradient(135deg, #ff9d00 0%, #ff5500 50%, #ff3300 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
   display: inline-block;
+  filter: drop-shadow(0 0 22px rgba(255, 110, 0, 0.65)) !important;
 }
 
 /* Strategic Value Section Balanced Layout */
@@ -641,9 +643,10 @@ body.light-mode .lang-toggle-btn:hover {
 }
 
 .usecase-list li i {
-  color: #ffd700;
-  font-size: 0.65rem;
+  color: #ff8c00 !important;
+  font-size: 0.72rem;
   margin-top: 5px;
+  filter: drop-shadow(0 0 6px rgba(255, 140, 0, 0.7));
 }
 
 .capabilities-grid {
@@ -673,22 +676,25 @@ body.light-mode .lang-toggle-btn:hover {
 .btn-primary-consult {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 22px;
-  border-radius: 25px;
-  background: linear-gradient(135deg, #00f59b 0%, #00b074 100%);
-  color: #0c121e;
+  gap: 10px;
+  padding: 12px 28px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff8c00 0%, #ff5500 100%) !important;
+  color: #ffffff !important;
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   text-decoration: none;
-  box-shadow: 0 8px 25px rgba(0, 245, 155, 0.35);
+  box-shadow: 0 8px 25px rgba(255, 106, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.35) !important;
+  border: 1px solid rgba(255, 170, 0, 0.5) !important;
   transition: all 0.3s var(--spring-ease);
   align-self: flex-start;
 }
 
 .btn-primary-consult:hover {
   transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 12px 30px rgba(0, 245, 155, 0.55);
+  background: linear-gradient(135deg, #ffa000 0%, #ff6600 100%) !important;
+  box-shadow: 0 12px 35px rgba(255, 106, 0, 0.65), inset 0 1px 3px rgba(255, 255, 255, 0.5) !important;
+  border-color: #ffcc00 !important;
 }
 
 .value-video-side {
