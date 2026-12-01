@@ -1,14 +1,15 @@
-# 🛸 فن البرمجية | Fan Al-Barmajiah
-### محرك بناء التجارب الرقمية التفاعلية وهندسة الأنظمة الحية 🚀
+# 🛸 فن البرمجية | Fan Software
+### شريكك التقني لتطوير التطبيقات والأنظمة السحابية والأتمتة الذكية 🚀
 
 <div align="center">
-  <img src="assets/logo.png" alt="شعار فن البرمجية" width="130" style="margin-bottom: 15px; filter: drop-shadow(0 0 25px rgba(0, 240, 255, 0.4));">
+  <img src="assets/logo.png" alt="شعار فن البرمجية" width="130" style="margin-bottom: 15px; border-radius: 24px; filter: drop-shadow(0 0 25px rgba(255, 119, 0, 0.45));">
   <br>
   
+  [![Version](https://img.shields.io/badge/Version-v2.18.0-ff7700?style=for-the-badge)](https://github.com/fanalelan-oss/Fan-Barmajiah/releases)
   [![Status](https://img.shields.io/badge/Status-Active_Production-00f0ff?style=for-the-badge&logo=statuspage)](https://github.com/fanalelan-oss/Fan-Barmajiah)
   [![Platform](https://img.shields.io/badge/Hosting-Firebase_App_Hosting-ffbe0b?style=for-the-badge&logo=firebase)](https://firebase.google.com/)
   [![Framework](https://img.shields.io/badge/Architecture-Modular_Static_%26_Node-b026ff?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
-  [![License](https://img.shields.io/badge/License-Proprietary-059669?style=for-the-badge)](https://fan-alelan.com)
+  [![License](https://img.shields.io/badge/License-Proprietary-059669?style=for-the-badge)](https://fan-barmajiah.com)
   
   <p align="center">
     <strong>«نحن لا نكتب أكواداً عادية.. نحن نبني كيانات برمجية حية»</strong>
@@ -65,15 +66,24 @@ Fan-Barmajiah/
 │   ├── ⚡ service-refactoring.html   # تدقيق الأداء وإعادة هيكلة الأكواد المعقدة
 │   └── 🎯 service-consulting.html   # الاستشارات التقنية والتوجيه المعماري للمشاريع
 │
-├── 🎨 ملفات التصميم والفيزياء:
-│   ├── style.css                    # نظام الأنماط الشامل (Dark & Daylight Themes)
-│   └── app.js                       # محرك الحركات، فيزياء النجوم، وتتبع السكرول
+├── 🎨 ملفات التصميم والذكاء الاصطناعي والفيزياء:
+│   ├── style.css                    # نظام الأنماط (Dark Cyberpunk & Daylight + لمسات برتقالية)
+│   ├── app.js                       # محرك الحركات، فيزياء النجوم، الترجمة الثنائية (AR/EN)، ووكيل الذكاء
+│   └── lib/ai_architect_engine.js   # محرك التحليل الهندسي والربط مع Google Gemini
+│
+├── 🔍 السيو، العناكب والأيقونات (SEO & Crawlers):
+│   ├── sitemap.xml                  # خريطة الموقع الشاملة (XML Sitemap + Image Sitemap)
+│   ├── robots.txt                   # قواعد توجيه محركات البحث وعناكب السوشيال ميديا
+│   ├── site.webmanifest             # ملف تعريف تطبيق الويب (PWA Manifest)
+│   ├── favicon.ico                  # أيقونة المتصفح متعددة الدقة (16/32/48/64)
+│   ├── apple-touch-icon.png         # أيقونة أجهزة Apple (180x180)
+│   └── assets/og_preview.jpg        # صورة معاينة الروابط لواتساب ومنصات التواصل (1376x768)
 │
 └── ⚙️ إعدادات النشر السحابي (Deployment & CI/CD):
-    ├── package.json                 # تعريف المشروع واعتمادات خادم Node.js
-    ├── server.js                    # خادم Express المخصص لدعم الروابط النظيفة والأصول
+    ├── package.json                 # تعريف المشروع (v2.18.0) واعتمادات خادم Node.js
+    ├── server.js                    # خادم Express المخصص مع الضغط Gzip وحماية المسارات
     ├── apphosting.yaml              # إعدادات Firebase App Hosting و Google Cloud Run
-    └── firebase.json                # إعدادات Firebase Hosting التقليدية
+    └── firebase.json                # إعدادات Firebase Hosting مع رؤوس الكاش والسيو
 ```
 
 ---

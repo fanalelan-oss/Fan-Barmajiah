@@ -1,7 +1,7 @@
 {
   "name": "fan-barmajiah",
-  "version": "1.0.0",
-  "description": "منصة فن البرمجية | محرك بناء التجارب الرقمية وهندسة الأنظمة الحية",
+  "version": "2.18.0",
+  "description": "فن البرمجية | شريكك التقني لتطوير التطبيقات والأنظمة السحابية والأتمتة",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

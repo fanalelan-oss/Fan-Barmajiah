@@ -18,11 +18,25 @@ app.use(compression({
   threshold: 1024
 }));
 
-// 2. High Performance Security & Network Headers
+// 2. High Performance Security, SEO & Network Headers
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('X-XSS-Protection', '1; mode=block');
+  if (req.path.startsWith('/api/')) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
+  next();
+});
+
+// Protect internal backend directories & config files from public HTTP exposure
+app.use((req, res, next) => {
+  const blockedPrefixes = ['/data/', '/lib/', '/node_modules/', '/.git/', '/.firebase'];
+  const blockedExact = ['/server.js', '/package.json', '/package-lock.json', '/firebase.json', '/apphosting.yaml', '/.gitignore'];
+  const normalized = req.path.toLowerCase();
+  if (blockedPrefixes.some(p => normalized.startsWith(p)) || blockedExact.includes(normalized)) {
+    return res.status(404).type('text/plain').send('Not Found');
+  }
   next();
 });
 
@@ -117,7 +131,7 @@ app.post('/api/ai-config', async (req, res) => {
   }
 });
 
-// High-Speed Static File Serving with Multi-Tier Caching Strategy
+// High-Speed Static File Serving with Multi-Tier Caching Strategy & SEO MIME Types
 app.use(express.static(PUBLIC_DIR, {
   extensions: ['html', 'htm'],
   etag: true,
@@ -128,7 +142,19 @@ app.use(express.static(PUBLIC_DIR, {
     if (filePath.endsWith('.glb') || filePath.endsWith('.gltf')) {
       res.setHeader('Content-Type', 'model/gltf-binary');
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    } else if (filePath.match(/\.(png|jpg|jpeg|webp|svg|ico|woff2|woff|ttf)$/i)) {
+    } else if (filePath.endsWith('.ico')) {
+      res.setHeader('Content-Type', 'image/x-icon');
+      res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
+    } else if (filePath.endsWith('.webmanifest')) {
+      res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+    } else if (filePath.endsWith('sitemap.xml')) {
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+    } else if (filePath.endsWith('robots.txt')) {
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+    } else if (filePath.match(/\.(png|jpg|jpeg|webp|svg|woff2|woff|ttf)$/i)) {
       res.setHeader('Cache-Control', 'public, max-age=2592000, immutable'); // 30 days
     } else if (filePath.endsWith('.css') || filePath.endsWith('.js')) {
       res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800'); // 1 day + 7 days stale
@@ -138,19 +164,25 @@ app.use(express.static(PUBLIC_DIR, {
   }
 }));
 
-// Route handling for clean URLs (e.g. /services -> services.html)
+// Route handling for clean URLs (e.g. /services -> services.html) without Soft-404s
 app.get('*', (req, res) => {
-  const cleanPath = req.path.replace(/^\//, '');
-  const candidateHtml = path.join(PUBLIC_DIR, `${cleanPath}.html`);
-
-  if (fs.existsSync(candidateHtml) && fs.statSync(candidateHtml).isFile()) {
+  if (req.path === '/' || req.path === '') {
     res.setHeader('Cache-Control', 'no-cache, must-revalidate');
-    return res.sendFile(candidateHtml);
+    return res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
   }
 
-  // Default fallback to index.html
-  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
-  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  const cleanPath = req.path.replace(/^\/+|\/+$/g, '');
+  if (!cleanPath.includes('..')) {
+    const candidateHtml = path.join(PUBLIC_DIR, `${cleanPath}.html`);
+    if (fs.existsSync(candidateHtml) && fs.statSync(candidateHtml).isFile()) {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+      return res.sendFile(candidateHtml);
+    }
+  }
+
+  // Return genuine 404 for unknown routes so search crawlers don't flag Soft-404s
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.status(404).type('text/plain; charset=utf-8').send('404 - Page Not Found');
 });
 
 app.listen(PORT, '0.0.0.0', () => {
