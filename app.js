@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentSpotX = mouseX;
   let currentSpotY = mouseY;
 
+  // High Performance Mouse Tracking with Passive Event
   window.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
@@ -40,17 +41,24 @@ document.addEventListener('DOMContentLoaded', () => {
       cursorLaser.style.left = `${mouseX}px`;
       cursorLaser.style.top = `${mouseY}px`;
     }
+  }, { passive: true });
 
-    glassCards.forEach(card => {
+  // Targeted Card Spotlight (Only calculates for hovered card, zero global reflows)
+  glassCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
-      const x = mouseX - rect.left;
-      const y = mouseY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-    });
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    }, { passive: true });
   });
 
+  let isSpotlightRunning = false;
   function animateSpotlight() {
+    if (document.hidden) {
+      isSpotlightRunning = false;
+      return;
+    }
+    isSpotlightRunning = true;
     currentSpotX += (mouseX - currentSpotX) * 0.12;
     currentSpotY += (mouseY - currentSpotY) * 0.12;
 
@@ -312,15 +320,30 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.restore();
       }
 
-      requestAnimationFrame(renderCanvas);
+      if (!document.hidden) {
+        requestAnimationFrame(renderCanvas);
+      }
     }
     renderCanvas();
+
+    // Global Visibility Handler (Puts rendering to sleep when tab is hidden, wakes immediately)
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        requestAnimationFrame(renderCanvas);
+        if (!isSpotlightRunning) animateSpotlight();
+      }
+    });
   }
 
 
-  // 2.2 3D HOLOGRAPHIC PARALLAX CARD TILT INTERACTION
+    // 2.2 3D HOLOGRAPHIC PARALLAX CARD TILT INTERACTION
   const tiltCards = document.querySelectorAll('.glass-element, .spec-tile, .docking-station-card, .capsule');
   tiltCards.forEach(card => {
+    // ONLY exclude the AI Architect card itself from 3D tilt distortion - keep all other sections and cards interactive
+    if (card.id === 'aiArchitectCard' || card.classList.contains('ai-architect-card')) {
+      return;
+    }
+
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -1037,13 +1060,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const i18nContent = {
     ar: {
-      pageTitle: "فن | محرك التجارب الرقمية والأتمتة",
+      pageTitle: "فن البرمجية | شريكك التقني لتطوير التطبيقات والأنظمة السحابية والأتمتة",
       btnLabel: "EN",
       btnTitle: "Switch to English / تبديل إلى الإنجليزية",
       bubbleTag: '<i class="fas fa-microchip"></i> منصة فن الذكية',
       bubbleMsg: "مرحباً بك! أنا رفيقك البرمجي، انزل بالسكرول لترى العالم وهو يُبنى قطعة قطعة 👇",
       botLoader: "جاري تحميل مجسم الـ 3D...",
-      siteTitle: 'فن <span class="title-highlight">البرمجية</span>',
+      siteTitle: '<span class="title-highlight">البرمجية</span>',
       navHome: "الرئيسية",
       navAbout: "من نحن",
       navServices: "خدماتنا",
@@ -1120,16 +1143,84 @@ document.addEventListener('DOMContentLoaded', () => {
       footerSigLabel: "تصميم وتطوير:",
       footerSigName: '<span class="magic-wand">🪄</span> فريق فن الإعلان',
       footerCopyright: "منصة فـن للبرمجيات والأتمتة © 2026",
-      backToTop: "العودة للأعلى"
+      backToTop: "العودة للأعلى",
+      // Interactive Showcase Components
+      phoneHint: "جرّب الضغط على تبويبات شاشة الجوال أعلاه",
+      pViewTag: "متجر فلوتر الفوري",
+      pItemTitle: "منظومة كلاود SaaS",
+      pBuyBtn: "شراء فوري وتجربة الإشعار",
+      pToast: "تمت إضافة الطلب واستدعاء API بنجاح!",
+      pMetricFps: "معدل تحديث الإطارات الفعلي",
+      pLatency: "زمن استجابة اللمس: 1.2ms",
+      pSecTitle: "توثيق بيومتري مشفر",
+      pSecStatus: "جلسة مؤمنة بالكامل 100%",
+      pTab1: "المتجر",
+      pTab2: "السرعة",
+      pTab3: "الأمان",
+      termDeployRes: "تم البناء في 142ms | نشر سحابي فوري في 8 مناطق حول العالم",
+      termApiRes: "استجابة سريعة في 12ms | تم التحقق من 24 نقطة نهاية سحابية (200 OK)",
+      termAuditRes: "فحص الأمان مكتمل: 0 ثغرات | مطابقة معايير OWASP و SSL A+",
+      simBtnText: "محاكاة تدفق أمر حقيقي في الوقت الفعلي",
+      simStatusReady: "النظام في وضع الاستعداد الدائم 24/7",
+      simStep1: "1/3: التقاط رسالة واتساب وطلب شراء فوراً...",
+      simStep2: "2/3: نموذج الذكاء الاصطناعي حلل الطلب وتأكد من توفر المخزون...",
+      simStep3: "3/3: تم إنشاء الفاتورة وإرسال رابط الدفع وتحديث السحابة في 38ms! 🎉",
+      estTag: "حاسبة تقدير المشروع الفورية",
+      estTitle: "حدد متطلبات مشروعك واكتشف جدول التنفيذ والتقنيات المقترحة فوراً",
+      estTypeLabel: "1. اختر نوع المشروع:",
+      estType1Title: "تطبيق جوال فلوتر",
+      estType1Sub: "iOS و Android بنسخة واحدة",
+      estType2Title: "متجر إلكتروني ذكي",
+      estType2Sub: "دفع فوري وشحن آلي",
+      estType3Title: "منصة ويب أو SaaS",
+      estType3Sub: "لوحات تحكم وأنظمة سحابية",
+      estType4Title: "أتمتة وذكاء اصطناعي",
+      estType4Sub: "ربط خدمات وروبوتات واتساب",
+      estFeatLabel: "2. الميزات والإضافات المطلوبة:",
+      estFeat1: "بوابات دفع (Apple Pay، مدى، فيزا)",
+      estFeat2: "لوحة تحكم إدارية متقدمة",
+      estFeat3: "أتمتة وروبوت واتساب ذكي",
+      estFeat4: "نظام اشتراكات وفواتير دورية",
+      estMetricTime: "المدة المتوقعة للإنجاز:",
+      estMetricStack: "الحزمة البرمجية المقترحة:",
+      estWaBtnText: "أرسل هذه المواصفات عبر واتساب",
+      // AI Architect Component
+      archBadge: "وكيل الذكاء الاصطناعي ومهندس الحلول (AI Engineer Agent)",
+      archLiveResearchTag: "أبحاث الويب وحزم التقنية الحية المسترجعة (Live Tech Research)",
+      modalAiTitle: "إعدادات وكيل الذكاء الاصطناعي (Gemini AI Agent)",
+      modalAiDesc: "يعمل الوكيل تلقائياً بمحرك البحث الحي عن حزم البرمجيات والمعايير السحابية. يمكنك أيضاً ربط مفتاح <strong>Google Gemini API</strong> المباشر لتفعيل التفكير المعماري الفائق.",
+      modalKeyLabel: "مفتاح Google Gemini API:",
+      modalKeyHelp: 'يمكنك الحصول على مفتاح مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>.',
+      modalBtnSave: "حفظ واختبار الاتصال",
+      modalBtnClose: "إغلاق",
+      archTitle: "صف فكرة مشروعك أو مشكلتك التقنية بكلماتك البسيطة، وسيتولى العقل الاصطناعي تحليل السياق وهندسة المعمارية والجدول الزمني فوراً",
+      archChipsTitle: "نماذج سريعة للتجربة:",
+      chipClinic: "تطبيق حجز عيادات طبية",
+      chipStore: "متجر إلكتروني مع تابي وتمارا",
+      chipRestaurant: "نظام مطعم وقائمة QR ذكية",
+      chipAi: "أتمتة خدمة عملاء واتساب",
+      archPlaceholder: "اكتب فكرتك أو تحدي عملك هنا.. مثلاً: «عندي فكرة تطبيق يربط بين المحامين والعملاء مع استشارات مرئية ودفع إلكتروني»...",
+      archStatusReady: "المساعد المتخصص جاهز لتحليل متطلباتك",
+      archStatusBusy: "جاري تحليل السياق وهندسة الحل البرمجي...",
+      archBtnAnalyze: "هندسة الحل التقني 🪄",
+      solDomainLabel: "القطاع والنموذج:",
+      solTimelineLabel: "المدة المتوقعة للإنجاز:",
+      solDiagnosisTag: "التشخيص البرمجي الذكي",
+      solArchTitle: "المعمارية البرمجية المقترحة لحالتك:",
+      solRoadmapTitle: "خطة ومراحل التنفيذ (Execution Roadmap):",
+      solWaCta: "احجز جلسة استشارة تقنية مجانية مع هذا المخطط عبر واتساب",
+      marketLearnFootnote: "تم تسجيل وتحليل هذا النمط تلقائياً في قاعدة بيانات أبحاث السوق البرمجي لتحسين دقة الاقتراحات مستقبلاً.",
+
+
     },
     en: {
-      pageTitle: "Fan | Digital Experiences & AI Automation Engine",
+      pageTitle: "فن البرمجية | شريكك التقني لتطوير التطبيقات والأنظمة السحابية والأتمتة",
       btnLabel: "عربي",
       btnTitle: "تبديل إلى العربية / Switch to Arabic",
       bubbleTag: '<i class="fas fa-microchip"></i> Fan Intelligent Platform',
       bubbleMsg: "Welcome! I am your AI code companion. Scroll down to see the world built piece by piece 👇",
       botLoader: "Loading 3D Model...",
-      siteTitle: 'Fan <span class="title-highlight">Software</span>',
+      siteTitle: '<span class="title-highlight">Software</span>',
       navHome: "Home",
       navAbout: "About Us",
       navServices: "Services",
@@ -1206,7 +1297,75 @@ document.addEventListener('DOMContentLoaded', () => {
       footerSigLabel: "Engineered by:",
       footerSigName: '<span class="magic-wand">🪄</span> Fan Al-Elan Team',
       footerCopyright: "Fan Software & Automation Platform © 2026",
-      backToTop: "Back to Top"
+      backToTop: "Back to Top",
+      // Interactive Showcase Components
+      phoneHint: "Try tapping the tabs on the mobile screen above",
+      pViewTag: "Instant Flutter Store",
+      pItemTitle: "Enterprise Cloud SaaS",
+      pBuyBtn: "Instant Buy & Trigger API",
+      pToast: "Order processed & API triggered successfully!",
+      pMetricFps: "Real-time Frame Refresh Rate",
+      pLatency: "Touch Latency: 1.2ms",
+      pSecTitle: "Encrypted Biometric Auth",
+      pSecStatus: "Session 100% Secure & Verified",
+      pTab1: "Store",
+      pTab2: "Metrics",
+      pTab3: "Security",
+      termDeployRes: "Built in 142ms | Globally deployed across 8 edge regions",
+      termApiRes: "Response time: 12ms | 24 API endpoints healthy (200 OK)",
+      termAuditRes: "Security audit passed: 0 vulnerabilities | OWASP & SSL A+",
+      simBtnText: "Simulate Real-Time Event Pipeline",
+      simStatusReady: "System standby & operating 24/7",
+      simStep1: "1/3: WhatsApp webhook captured real-time purchase...",
+      simStep2: "2/3: AI engine analyzed customer intent & inventory...",
+      simStep3: "3/3: Invoice generated & cloud state synchronized in 38ms! 🎉",
+      estTag: "Instant Project Estimator",
+      estTitle: "Select your requirements and calculate timeline & stack in seconds",
+      estTypeLabel: "1. Select Project Type:",
+      estType1Title: "Flutter Mobile App",
+      estType1Sub: "Single codebase for iOS & Android",
+      estType2Title: "Smart E-Commerce",
+      estType2Sub: "Instant checkout & automated dispatch",
+      estType3Title: "Web Platform or SaaS",
+      estType3Sub: "Interactive admin dashboards & cloud APIs",
+      estType4Title: "AI & Automation",
+      estType4Sub: "Custom workflows & WhatsApp bots",
+      estFeatLabel: "2. Key Features & Integrations:",
+      estFeat1: "Payment Gateways (Apple Pay, Mada, Visa)",
+      estFeat2: "Advanced Admin Control Panel",
+      estFeat3: "AI WhatsApp Bot & Instant Messaging",
+      estFeat4: "Subscriptions & Recurring Billing",
+      estMetricTime: "Estimated Timeline:",
+      estMetricStack: "Recommended Tech Stack:",
+      estWaBtnText: "Send Specifications on WhatsApp",
+      // AI Architect Component
+      archBadge: "AI Engineer Agent & Systems Architect",
+      archLiveResearchTag: "Live Web Tech Research & Verified Production Packages",
+      modalAiTitle: "AI Engineer Agent Settings (Gemini AI)",
+      modalAiDesc: "The agent automatically conducts live web searches for production packages. You can also connect your Google Gemini API key for deep architectural reasoning.",
+      modalKeyLabel: "Google Gemini API Key:",
+      modalKeyHelp: 'You can get a free key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>.',
+      modalBtnSave: "Save & Test Connection",
+      modalBtnClose: "Close",
+      archTitle: "Describe your software concept or technical challenge, and our specialized AI engine will engineer the architecture & roadmap in seconds",
+      archChipsTitle: "Quick inspiration prompts:",
+      chipClinic: "Medical Clinic Booking App",
+      chipStore: "Smart Store with Tabby & Tamara",
+      chipRestaurant: "Smart Restaurant & QR Menu",
+      chipAi: "WhatsApp Customer AI Bot",
+      archPlaceholder: "Describe your project or business idea here.. e.g.: 'A mobile marketplace connecting lawyers with clients with video consults and online payments'...",
+      archStatusReady: "Specialized architect ready to diagnose your project",
+      archStatusBusy: "Analyzing business context & synthesizing architecture...",
+      archBtnAnalyze: "Engineer Technical Solution 🪄",
+      solDomainLabel: "Domain & Model:",
+      solTimelineLabel: "Estimated Timeline:",
+      solDiagnosisTag: "Intelligent Software Diagnosis",
+      solArchTitle: "Proposed Architectural Blueprint:",
+      solRoadmapTitle: "Execution Roadmap & Phases:",
+      solWaCta: "Schedule a Free Technical Consultation with this Blueprint via WhatsApp",
+      marketLearnFootnote: "This consultation pattern was automatically indexed in our software market intelligence database for future precision.",
+
+
     }
   };
 
@@ -1219,6 +1378,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.toggle('lang-en', lang === 'en');
     document.body.classList.toggle('lang-ar', lang === 'ar');
     document.title = data.pageTitle;
+    const archInp = document.getElementById('archPromptInput');
+    if (archInp && data.archPlaceholder) archInp.placeholder = data.archPlaceholder;
     localStorage.setItem('fan_lang', lang);
 
     // 1. Update Lang Toggle Buttons
@@ -1261,7 +1422,469 @@ document.addEventListener('DOMContentLoaded', () => {
       const msgs = heroRotatingMessages[lang] || heroRotatingMessages.ar;
       chipText.textContent = msgs[currentChipIndex % msgs.length];
     }
+
+    // 5. Update Estimator if available
+    if (typeof updateEstimator === 'function') updateEstimator();
   }
+
+  
+  // =========================================================================
+  // 12. ADVANCED INTERACTIVE SHOWCASES CONTROLLER
+  // =========================================================================
+
+  // 12.1 Interactive Phone Simulator Controller (Scene 2)
+  const phoneTabs = document.querySelectorAll('.p-tab');
+  const phoneViews = document.querySelectorAll('.phone-view');
+  const phoneBuyBtn = document.getElementById('phoneBuyBtn');
+  const phoneToast = document.getElementById('phoneToast');
+  const phoneCartCount = document.getElementById('phoneCartCount');
+  let cartItems = 0;
+
+  phoneTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      phoneTabs.forEach(t => t.classList.remove('active'));
+      phoneViews.forEach(v => v.classList.remove('active'));
+
+      tab.classList.add('active');
+      const targetView = document.getElementById(tab.getAttribute('data-view'));
+      if (targetView) targetView.classList.add('active');
+    });
+  });
+
+  if (phoneBuyBtn) {
+    phoneBuyBtn.addEventListener('click', () => {
+      cartItems++;
+      if (phoneCartCount) phoneCartCount.textContent = cartItems;
+      if (phoneToast) {
+        phoneToast.classList.add('show');
+        setTimeout(() => phoneToast.classList.remove('show'), 2400);
+      }
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo(phoneBuyBtn, { scale: 0.92 }, { scale: 1, duration: 0.35, ease: 'back.out(2)' });
+      }
+    });
+  }
+
+
+  // 12.2 Interactive Dev Terminal Controller (Scene 4)
+  const termBtns = document.querySelectorAll('.term-btn');
+  const termCmd = document.getElementById('termCmd');
+  const termRes = document.getElementById('termRes');
+
+  const termCommands = {
+    deploy: {
+      cmd: 'npm run deploy --fast-edge',
+      resKey: 'termDeployRes'
+    },
+    api: {
+      cmd: 'curl -I https://api.fan-barmajiah.com/v1/health',
+      resKey: 'termApiRes'
+    },
+    audit: {
+      cmd: 'npm audit --audit-level=high',
+      resKey: 'termAuditRes'
+    }
+  };
+
+  termBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      termBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cmdKey = btn.getAttribute('data-cmd');
+      const data = termCommands[cmdKey];
+      if (data && termCmd && termRes) {
+        const lang = localStorage.getItem('fan_lang') || 'ar';
+        const localizedRes = (i18nContent[lang] && i18nContent[lang][data.resKey]) || i18nContent.ar[data.resKey];
+        
+        termCmd.textContent = data.cmd;
+        termRes.innerHTML = `<span class="text-green">✔</span> ${localizedRes}`;
+        
+        if (typeof gsap !== 'undefined') {
+          gsap.fromTo('#termScreen', { opacity: 0.4, y: 3 }, { opacity: 1, y: 0, duration: 0.25 });
+        }
+      }
+    });
+  });
+
+
+  // 12.3 Interactive Automation Pipeline Flow Simulator (Scene 5)
+  const simulateFlowBtn = document.getElementById('simulateFlowBtn');
+  const simStatusText = document.getElementById('simStatusText');
+  const simStatusPill = document.getElementById('simStatusPill');
+  let isSimulating = false;
+
+  if (simulateFlowBtn) {
+    simulateFlowBtn.addEventListener('click', () => {
+      if (isSimulating) return;
+      isSimulating = true;
+      const lang = localStorage.getItem('fan_lang') || 'ar';
+      const dict = i18nContent[lang] || i18nContent.ar;
+
+      simulateFlowBtn.style.pointerEvents = 'none';
+      if (simStatusPill) simStatusPill.style.borderColor = 'var(--cyan)';
+
+      // Step 1: Capture
+      simStatusText.textContent = dict.simStep1;
+      const n1 = document.querySelector('.pipeline-node.node-1');
+      if (n1 && typeof gsap !== 'undefined') {
+        gsap.to(n1, { scale: 1.05, boxShadow: '0 0 25px rgba(0, 240, 255, 0.6)', duration: 0.4 });
+      }
+
+      // Step 2: AI Process after 1.2s
+      setTimeout(() => {
+        simStatusText.textContent = dict.simStep2;
+        const n2 = document.querySelector('.pipeline-node.node-2');
+        if (n1) gsap.to(n1, { scale: 1, boxShadow: 'none', duration: 0.3 });
+        if (n2 && typeof gsap !== 'undefined') {
+          gsap.to(n2, { scale: 1.05, boxShadow: '0 0 25px rgba(147, 51, 234, 0.6)', duration: 0.4 });
+        }
+      }, 1200);
+
+      // Step 3: Execution after 2.4s
+      setTimeout(() => {
+        simStatusText.textContent = dict.simStep3;
+        const n2 = document.querySelector('.pipeline-node.node-2');
+        const n3 = document.querySelector('.pipeline-node.node-3');
+        if (n2) gsap.to(n2, { scale: 1, boxShadow: 'none', duration: 0.3 });
+        if (n3 && typeof gsap !== 'undefined') {
+          gsap.to(n3, { scale: 1.05, boxShadow: '0 0 25px rgba(16, 185, 129, 0.7)', duration: 0.4 });
+        }
+      }, 2400);
+
+      // Reset after 4.5s
+      setTimeout(() => {
+        const n3 = document.querySelector('.pipeline-node.node-3');
+        if (n3) gsap.to(n3, { scale: 1, boxShadow: 'none', duration: 0.4 });
+        simStatusText.textContent = dict.simStatusReady;
+        if (simStatusPill) simStatusPill.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+        simulateFlowBtn.style.pointerEvents = 'auto';
+        isSimulating = false;
+      }, 4500);
+    });
+  }
+
+
+  // 12.4 Interactive Project Scope & Cost Estimator Controller (Scene 6)
+  const estChips = document.querySelectorAll('.est-chip');
+  const featLabels = document.querySelectorAll('.feat-box-label');
+  const estTimelineOutput = document.getElementById('estTimelineOutput');
+  const estStackOutput = document.getElementById('estStackOutput');
+  const estWaBtn = document.getElementById('estWaBtn');
+
+  function updateEstimator() {
+    const activeChip = document.querySelector('.est-chip.active');
+    if (!activeChip) return;
+
+    const lang = localStorage.getItem('fan_lang') || 'ar';
+    const timeline = (lang === 'en') ? activeChip.getAttribute('data-timeline-en') : activeChip.getAttribute('data-timeline-ar');
+    const stack = activeChip.getAttribute('data-stack');
+    const typeTitle = activeChip.querySelector('strong')?.textContent || '';
+
+    if (estTimelineOutput) estTimelineOutput.textContent = timeline;
+    if (estStackOutput) estStackOutput.textContent = stack;
+
+    // Collect selected features
+    const selectedFeats = [];
+    featLabels.forEach(lbl => {
+      const input = lbl.querySelector('input');
+      if (input && input.checked) {
+        selectedFeats.push(lang === 'en' ? input.getAttribute('data-en') : input.value);
+      }
+    });
+
+    // Build WhatsApp message
+    if (estWaBtn) {
+      const greeting = (lang === 'en') 
+        ? `Hello Fan Al-Barmajiah, I estimated my project on your website:%0A- Project: ${typeTitle}%0A- Estimated Timeline: ${timeline}%0A- Features: ${selectedFeats.join(', ')}%0A- Stack: ${stack}%0AI would like to request an official quotation.`
+        : `مرحباً فن البرمجية، قمت بتقدير مواصفات مشروعي عبر موقعكم:%0A- نوع المشروع: ${typeTitle}%0A- المدة التقديرية: ${timeline}%0A- الميزات المختارة: ${selectedFeats.join('، ')}%0A- الحزمة البرمجية: ${stack}%0Aأرغب في الحصول على عرض سعر وتفاصيل البدء.`;
+      
+      estWaBtn.href = `https://wa.me/?text=${greeting}`;
+    }
+  }
+
+  estChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      estChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      updateEstimator();
+    });
+  });
+
+  featLabels.forEach(lbl => {
+    lbl.addEventListener('click', () => {
+      const input = lbl.querySelector('input');
+      if (input) {
+        lbl.classList.toggle('active', input.checked);
+        updateEstimator();
+      }
+    });
+  });
+
+  // Initial estimator calculation
+  updateEstimator();
+
+
+  // 12.5 Magnetic Button Physics on Primary CTAs
+  const magneticElements = document.querySelectorAll('.liquid-glass-btn, .btn-primary-consult, .primary-action, .estimator-wa-btn');
+  if (window.innerWidth > 850 && typeof gsap !== 'undefined') {
+    magneticElements.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const relX = e.clientX - rect.left - rect.width / 2;
+        const relY = e.clientY - rect.top - rect.height / 2;
+        gsap.to(btn, { x: relX * 0.22, y: relY * 0.22, duration: 0.3, ease: 'power2.out' });
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.35)' });
+      });
+    });
+  }
+
+  // =========================================================================
+    // =========================================================================
+  // 13. SPECIALIZED AI SOFTWARE & SOLUTIONS ARCHITECT CONTROLLER
+  // =========================================================================
+  const archPromptInput = document.getElementById('archPromptInput');
+  const archGenerateBtn = document.getElementById('archGenerateBtn');
+  const archStatusText = document.getElementById('archStatusText');
+  const archOutput = document.getElementById('archOutput');
+  const archOfftopicBox = document.getElementById('archOfftopicBox');
+  const archOfftopicMsg = document.getElementById('archOfftopicMsg');
+  const archSolutionBox = document.getElementById('archSolutionBox');
+
+  const solDomain = document.getElementById('solDomain');
+  const solTimeline = document.getElementById('solTimeline');
+  const solDiagnosis = document.getElementById('solDiagnosis');
+  const solLayersGrid = document.getElementById('solLayersGrid');
+  const solRoadmapGrid = document.getElementById('solRoadmapGrid');
+  const solRecommendation = document.getElementById('solRecommendation');
+  const solWaBtn = document.getElementById('solWaBtn');
+  const quickPromptChips = document.querySelectorAll('.quick-prompt-chip');
+
+  // Live Research & AI Agent Elements
+  const liveResearchBox = document.getElementById('liveResearchBox');
+  const liveResearchItems = document.getElementById('liveResearchItems');
+  const aiAgentSettingsBtn = document.getElementById('aiAgentSettingsBtn');
+  const aiAgentStatusPill = document.getElementById('aiAgentStatusPill');
+  const aiConfigModalOverlay = document.getElementById('aiConfigModalOverlay');
+  const aiConfigModalClose = document.getElementById('aiConfigModalClose');
+  const btnCancelAiConfig = document.getElementById('btnCancelAiConfig');
+  const btnSaveAiConfig = document.getElementById('btnSaveAiConfig');
+  const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
+  const toggleKeyVisibility = document.getElementById('toggleKeyVisibility');
+  const configStatusAlert = document.getElementById('configStatusAlert');
+
+  // Check AI Agent Configuration on Startup
+  async function checkAiAgentConfig() {
+    try {
+      const res = await fetch('/api/ai-config');
+      const cfg = await res.json();
+      if (cfg && cfg.success) {
+        if (cfg.hasGeminiKey) {
+          if (aiAgentStatusPill) aiAgentStatusPill.innerHTML = 'Gemini 2.0 Flash Active ⚡';
+          if (geminiApiKeyInput) geminiApiKeyInput.placeholder = cfg.maskedKey || 'AIzaSy... (Connected)';
+        } else {
+          if (aiAgentStatusPill) aiAgentStatusPill.innerHTML = 'Live Web Grounded 🌐';
+        }
+      }
+    } catch (e) {
+      console.warn('Could not check ai-config:', e);
+    }
+  }
+  checkAiAgentConfig();
+
+  // Modal Triggers
+  if (aiAgentSettingsBtn && aiConfigModalOverlay) {
+    aiAgentSettingsBtn.addEventListener('click', () => {
+      aiConfigModalOverlay.style.display = 'flex';
+      if (configStatusAlert) configStatusAlert.style.display = 'none';
+    });
+  }
+
+  function closeAiConfigModal() {
+    if (aiConfigModalOverlay) aiConfigModalOverlay.style.display = 'none';
+  }
+  if (aiConfigModalClose) aiConfigModalClose.addEventListener('click', closeAiConfigModal);
+  if (btnCancelAiConfig) btnCancelAiConfig.addEventListener('click', closeAiConfigModal);
+  if (aiConfigModalOverlay) {
+    aiConfigModalOverlay.addEventListener('click', (e) => {
+      if (e.target === aiConfigModalOverlay) closeAiConfigModal();
+    });
+  }
+
+  // Toggle API key visibility
+  if (toggleKeyVisibility && geminiApiKeyInput) {
+    toggleKeyVisibility.addEventListener('click', () => {
+      const isPass = geminiApiKeyInput.type === 'password';
+      geminiApiKeyInput.type = isPass ? 'text' : 'password';
+      toggleKeyVisibility.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+    });
+  }
+
+  // Save & Test Gemini Key
+  if (btnSaveAiConfig && geminiApiKeyInput) {
+    btnSaveAiConfig.addEventListener('click', async () => {
+      const rawKey = geminiApiKeyInput.value.trim();
+      btnSaveAiConfig.disabled = true;
+      btnSaveAiConfig.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> جاري الفحص...';
+      
+      try {
+        const res = await fetch('/api/ai-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gemini_api_key: rawKey })
+        });
+        const data = await res.json();
+        if (configStatusAlert) {
+          configStatusAlert.style.display = 'block';
+          configStatusAlert.className = 'config-status-alert ' + (data.isValid ? 'success' : 'error');
+          configStatusAlert.innerHTML = (data.isValid ? '<i class="fas fa-check-circle"></i> ' : '<i class="fas fa-triangle-exclamation"></i> ') + data.message;
+        }
+        if (data.isValid) {
+          checkAiAgentConfig();
+          setTimeout(closeAiConfigModal, 1800);
+        }
+      } catch (e) {
+        if (configStatusAlert) {
+          configStatusAlert.style.display = 'block';
+          configStatusAlert.className = 'config-status-alert error';
+          configStatusAlert.textContent = 'حدث خطأ في الاتصال بالخادم: ' + e.message;
+        }
+      } finally {
+        btnSaveAiConfig.disabled = false;
+        btnSaveAiConfig.innerHTML = '<i class="fas fa-check"></i> حفظ واختبار الاتصال';
+      }
+    });
+  }
+
+  // Quick Chips Click Event
+  quickPromptChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const lang = localStorage.getItem('fan_lang') || 'ar';
+      const promptText = (lang === 'en') ? chip.getAttribute('data-prompt-en') : chip.getAttribute('data-prompt-ar');
+      if (archPromptInput && promptText) {
+        archPromptInput.value = promptText;
+        triggerArchitectAnalysis();
+      }
+    });
+  });
+
+  if (archGenerateBtn) {
+    archGenerateBtn.addEventListener('click', () => {
+      triggerArchitectAnalysis();
+    });
+  }
+
+  async function triggerArchitectAnalysis() {
+    if (!archPromptInput) return;
+    const prompt = archPromptInput.value.trim();
+    const lang = localStorage.getItem('fan_lang') || 'ar';
+    const dict = i18nContent[lang] || i18nContent.ar;
+
+    if (!prompt) {
+      archPromptInput.focus();
+      return;
+    }
+
+    // Set Loading State
+    archGenerateBtn.disabled = true;
+    archGenerateBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> <span>' + (lang === 'en' ? 'Searching & Engineering...' : 'جاري البحث الحي والهندسة...') + '</span>';
+    if (archStatusText) archStatusText.textContent = lang === 'en' ? 'Performing live tech research and analyzing architecture...' : 'جاري البحث في حزم التقنية العالمية وهندسة المعمارية...';
+
+    try {
+      const response = await fetch('/api/ai-architect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, lang })
+      });
+
+      const data = await response.json();
+      renderArchitectResult(data, lang);
+    } catch (err) {
+      console.error('AI Architect request failed:', err);
+      if (archStatusText) archStatusText.textContent = dict.archStatusReady;
+    } finally {
+      archGenerateBtn.disabled = false;
+      archGenerateBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> <span>' + dict.archBtnAnalyze + '</span>';
+      if (archStatusText) archStatusText.textContent = dict.archStatusReady;
+    }
+  }
+
+  function renderArchitectResult(data, lang) {
+    if (!archOutput) return;
+    archOutput.style.display = 'block';
+
+    if (data.isOffTopic) {
+      if (archOfftopicBox) archOfftopicBox.style.display = 'flex';
+      if (archSolutionBox) archSolutionBox.style.display = 'none';
+      if (archOfftopicMsg) archOfftopicMsg.textContent = data.message;
+      return;
+    }
+
+    // On-topic Solution
+    if (archOfftopicBox) archOfftopicBox.style.display = 'none';
+    if (archSolutionBox) archSolutionBox.style.display = 'block';
+
+    if (solDomain) solDomain.textContent = data.domain;
+    if (solTimeline) solTimeline.textContent = data.totalWeeks;
+    if (solDiagnosis) solDiagnosis.textContent = data.diagnosis;
+    if (solRecommendation) solRecommendation.innerHTML = data.recommendation;
+    if (solWaBtn) solWaBtn.href = `https://wa.me/?text=${data.whatsappBrief}`;
+
+    // Render Live Research Findings (NPM Verified packages & RFC standards)
+    if (liveResearchBox && liveResearchItems) {
+      const pkgs = data.liveResearch?.verifiedPackages || [];
+      const stds = data.liveResearch?.standardsInspected || [];
+      if (pkgs.length > 0 || stds.length > 0) {
+        liveResearchBox.style.display = 'block';
+        let pillsHtml = '';
+        pkgs.forEach(p => {
+          pillsHtml += `<a href="${p.link}" target="_blank" rel="noopener" class="research-pkg-pill" title="${p.description}">
+            <i class="fab fa-npm text-cyan"></i>
+            <span>${p.name}</span>
+            <span class="research-pkg-ver">v${p.version}</span>
+          </a>`;
+        });
+        stds.forEach(s => {
+          pillsHtml += `<span class="research-pkg-pill"><i class="fas fa-shield-halved text-cyan"></i> ${s}</span>`;
+        });
+        liveResearchItems.innerHTML = pillsHtml;
+      } else {
+        liveResearchBox.style.display = 'none';
+      }
+    }
+
+    // Render Architecture Layers
+    if (solLayersGrid && Array.isArray(data.architecture)) {
+      solLayersGrid.innerHTML = data.architecture.map(layer => `
+        <div class="arch-layer-card glass-element">
+          <span class="layer-badge">${layer.layer}</span>
+          <div class="layer-tech">${layer.tech}</div>
+          <div class="layer-reason">${layer.reason}</div>
+        </div>
+      `).join('');
+    }
+
+    // Render Roadmap Steps
+    if (solRoadmapGrid && Array.isArray(data.roadmap)) {
+      solRoadmapGrid.innerHTML = data.roadmap.map(step => `
+        <div class="roadmap-step-pill">
+          <span>${step.phase}</span>
+          <span class="step-weeks">${step.weeks}</span>
+        </div>
+      `).join('');
+    }
+
+    if (typeof gsap !== 'undefined') {
+      gsap.fromTo('#archSolutionBox', 
+        { opacity: 0, y: 15 }, 
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }
+      );
+    }
+  }
+
+
 
   // Initialize saved language or default to Arabic
   const savedLang = localStorage.getItem('fan_lang') || 'ar';

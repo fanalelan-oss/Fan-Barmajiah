@@ -1,0 +1,41 @@
+# ==============================================================================
+# ROBOTS.TXT - فن البرمجية | Fan Software
+# Website: https://fan-barmajiah.com
+# ==============================================================================
+
+User-agent: *
+Allow: /
+Allow: /assets/
+Allow: /favicon.ico
+Allow: /apple-touch-icon.png
+Allow: /site.webmanifest
+
+# Block internal backend & configuration files from indexing
+Disallow: /api/
+Disallow: /data/
+Disallow: /lib/
+Disallow: /node_modules/
+Disallow: /firebase.json
+Disallow: /apphosting.yaml
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /.git/
+
+# Search Engine & Social Crawler Friendly Rules
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+# XML Sitemap Location
+Sitemap: https://fan-barmajiah.com/sitemap.xml
