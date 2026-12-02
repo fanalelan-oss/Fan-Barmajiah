@@ -9,6 +9,7 @@ Allow: /assets/
 Allow: /favicon.ico
 Allow: /apple-touch-icon.png
 Allow: /site.webmanifest
+Allow: /googlee2326d23d9418ce1.html
 
 # Block internal backend & configuration files from indexing
 Disallow: /api/
@@ -21,10 +22,32 @@ Disallow: /package.json
 Disallow: /package-lock.json
 Disallow: /.git/
 
-# Search Engine & Social Crawler Friendly Rules
+# Full Access for All Google Crawlers & Inspection Tools
 User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Mobile
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+# Other Major Search & Social Crawlers
 User-agent: Bingbot
 Allow: /
 
